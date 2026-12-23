@@ -1,3 +1,4 @@
+Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisah, tidak ada bar navigasi mengambang di atas, dan tema/warna/font/foto/ornamen tetap sama. Semua 5 bagian disambung mulus menjadi satu kanvas seluler vertikal (lebar 405px di tengah, penuh di HP) yang bisa di-scroll ke bawah.
 <!doctype html>
 <html lang="id">
 <head>
@@ -21,48 +22,21 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: Poppins, sans-serif;
-      background: var(--bg);
+      background: #e9e2f6;
       color: var(--deep);
+      display: flex;
+      justify-content: center;
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Navigasi atas / samping */
-    .nav {
-      position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: flex;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(184, 145, 47, 0.35);
-      box-shadow: 0 10px 25px -12px rgba(59, 10, 109, 0.35);
-    }
-    .nav a {
-      text-decoration: none;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--deep);
-      padding: 6px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav a:hover, .nav a.active {
-      background: var(--deep);
-      color: #fff;
-    }
-
-    .sections {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 28px;
-      padding: 72px 16px 64px;
+    /* Satu kanvas seluler memanjang menyatu */
+    .mobile-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 405px;
+      background: var(--bg);
+      overflow: hidden;
+      box-shadow: 0 24px 60px -24px rgba(59, 10, 109, 0.35);
     }
 
     .fade {
@@ -72,22 +46,10 @@
     }
     .fade.in { opacity: 1; transform: none; }
 
-    /* Section 1: Salam & Mempelai */
-    .frame-salam {
-      position: relative;
-      width: 100%;
-      max-width: 405px;
-      overflow: hidden;
-      border-radius: 28px;
-      background: radial-gradient(120% 50% at 50% 0%, #fdfbff 0%, var(--bg) 60%, #ece3fa 100%);
-      padding: 52px 26px 44px;
-      text-align: center;
-      box-shadow: 0 22px 50px -28px rgba(59, 10, 109, 0.35);
-    }
     .corner {
       position: absolute;
-      width: 80px;
-      height: 80px;
+      width: 76px;
+      height: 76px;
       border: 1px solid var(--gold);
       opacity: 0.65;
       pointer-events: none;
@@ -96,6 +58,19 @@
     .corner.tr { top: 14px; right: 14px; border-left: 0; border-bottom: 0; border-radius: 0 22px 0 0; }
     .corner.bl { bottom: 14px; left: 14px; border-right: 0; border-top: 0; border-radius: 0 0 0 22px; }
     .corner.br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; border-radius: 0 0 22px 0; }
+
+    .eyebrow { font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--v500); font-weight: 500; }
+    .orn { display: flex; align-items: center; gap: 12px; justify-content: center; margin: 16px auto 24px; width: 60%; }
+    .orn i { flex: 1; height: 1px; background: var(--gold); opacity: 0.7; }
+    .orn b { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid var(--gold); }
+
+    /* 1. Salam */
+    .sec-salam {
+      position: relative;
+      background: radial-gradient(120% 50% at 50% 0%, #fdfbff 0%, var(--bg) 62%, #ece3fa 100%);
+      padding: 52px 26px 48px;
+      text-align: center;
+    }
     .bismillah { font-size: 26px; color: var(--gold); line-height: 1.6; font-family: 'Amiri', 'Times New Roman', serif; }
     .salam-txt { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--gold); margin-top: 4px; }
     .intro { font-size: 13px; line-height: 1.75; color: #5b4a85; margin: 14px auto 0; max-width: 320px; }
@@ -111,35 +86,25 @@
       outline-offset: -1px;
     }
     .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .eyebrow { margin-top: 28px; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--v500); font-weight: 500; }
-    .frame-salam h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 48px; line-height: 1; margin-top: 8px; }
-    .orn { display: flex; align-items: center; gap: 12px; justify-content: center; margin: 16px auto 24px; width: 60%; }
-    .orn i { flex: 1; height: 1px; background: var(--gold); opacity: 0.7; }
-    .orn b { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid var(--gold); }
+    .sec-salam .eyebrow { margin-top: 28px; }
+    .sec-salam h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 48px; line-height: 1; margin-top: 8px; }
     .p .nm { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1.1; margin-top: 2px; }
     .p .par { font-size: 13px; line-height: 1.65; color: #5b4a85; margin-top: 6px; }
     .amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 44px; color: var(--gold); line-height: 1; margin: 14px 0; }
 
-    /* Section 2: Mempelai */
-    .frame-mempelai {
+    /* 2. Mempelai (menyatu langsung) */
+    .sec-mempelai {
       position: relative;
-      width: 100%;
-      max-width: 405px;
-      min-height: 720px;
-      overflow: hidden;
-      border-radius: 28px;
       background:
-        linear-gradient(180deg, rgba(251, 248, 255, 0.5) 0%, rgba(240, 233, 252, 0.6) 55%, rgba(235, 226, 250, 0.68) 100%),
+        linear-gradient(180deg, var(--bg) 0%, rgba(251, 248, 255, 0.62) 12%, rgba(240, 233, 252, 0.68) 65%, rgba(244, 239, 252, 0.92) 100%),
         url("_assets/MAHeVEhy_WA/1") center/cover no-repeat;
-      padding: 58px 26px 48px;
+      padding: 52px 26px 52px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 22px 50px -28px rgba(59, 10, 109, 0.35);
     }
-    .frame-mempelai .corner { width: 86px; height: 86px; opacity: 0.7; }
-    .frame-mempelai h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 56px; line-height: 1; color: var(--deep); margin-top: 6px; }
+    .sec-mempelai h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 56px; line-height: 1; color: var(--deep); margin-top: 6px; }
     .pair { display: flex; flex-direction: column; align-items: center; gap: 34px; width: 100%; }
     .person { display: flex; flex-direction: column; align-items: center; text-align: center; }
     .person + .person { padding-top: 34px; border-top: 1px solid rgba(184, 145, 47, 0.35); width: 70%; }
@@ -170,33 +135,27 @@
     .quote p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--deep); }
     .quote span { display: block; margin-top: 10px; font-size: 12px; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; }
 
-    /* Section 3: Waktu & Detail Acara */
-    .frame-waktu {
+    /* 3. Waktu & Detail Acara (menyatu langsung) */
+    .sec-waktu {
       position: relative;
-      width: 100%;
-      max-width: 405px;
-      min-height: 720px;
-      overflow: hidden;
-      border-radius: 28px;
       background: var(--bg) url("_assets/MAHeVAsxvPE/1") center top/cover no-repeat;
       display: flex;
       flex-direction: column;
-      padding: 250px 26px 30px;
+      padding: 250px 26px 40px;
       text-align: center;
-      box-shadow: 0 22px 50px -28px rgba(59, 10, 109, 0.35);
     }
-    .frame-waktu::before {
+    .sec-waktu::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(244, 239, 252, 0) 0%, rgba(244, 239, 252, 0.35) 38%, rgba(244, 239, 252, 0.9) 58%, var(--bg) 70%);
+      background: linear-gradient(180deg, rgba(244, 239, 252, 0.18) 0%, rgba(244, 239, 252, 0.35) 36%, rgba(244, 239, 252, 0.92) 58%, var(--bg) 74%);
       pointer-events: none;
     }
-    .frame-waktu > * { position: relative; }
-    .frame-waktu .eyebrow { margin-top: 0; color: var(--deep); }
-    .frame-waktu h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1.05; color: var(--deep); margin-top: 10px; }
-    .frame-waktu .orn i { background: var(--v500); opacity: 0.6; }
-    .frame-waktu .orn b { border-color: var(--v500); }
+    .sec-waktu > * { position: relative; }
+    .sec-waktu .eyebrow { color: var(--deep); }
+    .sec-waktu h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1.05; color: var(--deep); margin-top: 10px; }
+    .sec-waktu .orn i { background: var(--v500); opacity: 0.6; }
+    .sec-waktu .orn b { border-color: var(--v500); }
     .slot { background: rgba(59, 10, 109, 0.36); border: 1px solid rgba(201, 182, 242, 0.45); border-radius: 20px; padding: 16px 18px; color: #fff; margin-top: 12px; }
     .slot .k, .slot .t, .slot .s { text-shadow: 0 1px 6px rgba(42, 20, 87, 0.45); }
     .slot .k { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--v300); }
@@ -209,25 +168,16 @@
     .cell b { text-shadow: 0 1px 4px rgba(255, 255, 255, 0.5); display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1; color: var(--deep); font-variant-numeric: tabular-nums; }
     .cell span { display: block; font-size: 10px; letter-spacing: 0.14em; color: var(--deep); margin-top: 4px; }
 
-    /* Section 4: Peta & Arah */
-    .frame-peta {
-      width: 100%;
-      max-width: 405px;
-      border-radius: 28px;
-      background: #fbf8ff;
-      border: 1px solid rgba(59, 10, 109, 0.1);
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      padding: 44px 28px 36px;
+    /* 4. Peta & Arah (menyatu langsung) */
+    .sec-peta {
+      background: linear-gradient(180deg, var(--bg) 0%, #fbf8ff 22%);
+      padding: 44px 26px 44px;
       text-align: center;
       color: #fff;
-      box-shadow: 0 22px 50px -28px rgba(59, 10, 109, 0.35);
     }
-    .frame-peta .eyebrow { margin-top: 0; }
-    .frame-peta h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 52px; line-height: 1; color: var(--deep); margin: 12px 0 0; }
-    .frame-peta .orn i { background: var(--v500); opacity: 0.6; }
-    .frame-peta .orn b { border-color: var(--v500); background: var(--bg); }
+    .sec-peta h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 52px; line-height: 1; color: var(--deep); margin: 12px 0 0; }
+    .sec-peta .orn i { background: var(--v500); opacity: 0.6; }
+    .sec-peta .orn b { border-color: var(--v500); background: var(--bg); }
     .map { position: relative; background: var(--cream); border-radius: 22px; height: 230px; overflow: hidden; border: 1px solid rgba(59, 10, 109, 0.12); }
     .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); width: 44px; height: 44px; animation: bob 1.8s ease-in-out infinite; }
@@ -254,44 +204,37 @@
       border-radius: 99px;
       padding: 15px 20px;
       border: 1px solid rgba(59, 10, 109, 0.15);
-      transition: background 0.25s;
     }
-    .btn-link:hover { background: #e3d8ff; }
 
-    /* Section 5: Amplop Digital & Kado Fisik */
-    .frame-gift {
-      width: 100%;
-      max-width: 760px;
-      border-radius: 28px;
+    /* 5. Amplop Digital & Kado Fisik (menyatu langsung) */
+    .sec-gift {
       background: #fbf8ff;
-      border: 1px solid rgba(59, 10, 109, 0.1);
-      padding: 48px 24px 52px;
+      padding: 44px 22px 56px;
+      border-top: 1px solid rgba(184, 145, 47, 0.25);
       color: #fff;
-      box-shadow: 0 22px 50px -28px rgba(59, 10, 109, 0.35);
     }
-    .gift-header { text-align: center; margin-bottom: 32px; }
-    .gift-header .eyebrow { margin-top: 0; }
-    .gift-header h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(38px, 7vw, 60px); line-height: 1.02; color: var(--deep); margin: 12px 0; }
-    .gift-header .sub { font-size: 14px; line-height: 1.7; color: #5b4a85; max-width: 480px; margin: 0 auto; }
-    .sec-gift { margin-top: 32px; }
-    .sec-gift > h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: var(--deep); }
-    .sec-gift > p { font-size: 14px; color: #6a5a92; margin: 4px 0 18px; }
-    .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .gift-header { text-align: center; margin-bottom: 28px; }
+    .gift-header h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 42px; line-height: 1.04; color: var(--deep); margin: 12px 0; }
+    .gift-header .sub { font-size: 14px; line-height: 1.7; color: #5b4a85; max-width: 340px; margin: 0 auto; }
+    .gift-block { margin-top: 28px; }
+    .gift-block > h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: var(--deep); }
+    .gift-block > p { font-size: 14px; color: #6a5a92; margin: 4px 0 16px; }
+    .gift-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .gift-card {
       background: linear-gradient(160deg, var(--deep), var(--deep-2));
       border: 1px solid rgba(201, 182, 242, 0.35);
       border-radius: 24px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 20px 44px -24px rgba(59, 10, 109, 0.75);
       display: flex;
       flex-direction: column;
     }
     .bank { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.1; }
     .kind { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--v300); margin-bottom: 10px; }
-    .num { font-size: 19px; font-weight: 500; letter-spacing: 0.06em; margin-top: 18px; overflow-wrap: anywhere; }
+    .num { font-size: 19px; font-weight: 500; letter-spacing: 0.06em; margin-top: 16px; overflow-wrap: anywhere; }
     .an { font-size: 13px; color: var(--v300); margin-top: 6px; overflow-wrap: anywhere; }
     .copy-btn {
-      margin-top: 22px;
+      margin-top: 20px;
       font: inherit;
       font-weight: 600;
       font-size: 13px;
@@ -303,10 +246,10 @@
       border-radius: 99px;
       padding: 12px 20px;
       cursor: pointer;
-      align-self: flex-start;
+      width: 100%;
     }
-    .copy-btn:hover, .copy-btn.done { background: #fff; }
-    .addr-card { padding: 28px; }
+    .copy-btn.done { background: #fff; }
+    .addr-card { padding: 24px; }
     .addr-card .lines { margin-top: 14px; font-size: 15px; line-height: 1.75; color: #ece4ff; }
     .addr-card .lines strong { display: block; font-weight: 600; font-size: 17px; color: #fff; }
 
@@ -330,22 +273,9 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    @media (max-width: 560px) {
-      .gift-grid { grid-template-columns: 1fr; }
-      .copy-btn { width: 100%; align-self: stretch; }
-      .nav { max-width: calc(100vw - 24px); overflow-x: auto; }
-    }
-    @media (max-width: 480px) {
-      .frame-salam { padding: 46px 16px 38px; }
-      .frame-salam h1 { font-size: 42px; }
-      .frame-mempelai { min-height: 0; padding: 50px 16px 40px; }
-      .frame-mempelai h2 { font-size: 46px; }
-      .ring { width: 130px; height: 130px; }
-      .frame-waktu { min-height: 0; padding: 230px 18px 24px; }
-      .frame-waktu h2 { font-size: 34px; }
-      .frame-peta { padding: 32px 16px 24px; }
-      .frame-peta h2 { font-size: 44px; }
-      .corner { width: 56px; height: 56px; }
+    @media (max-width: 405px) {
+      body { background: var(--bg); }
+      .mobile-sheet { box-shadow: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -355,18 +285,10 @@
   </style>
 </head>
 <body>
-  <nav class="nav" aria-label="Navigasi Undangan">
-    <a href="#salam">Salam</a>
-    <a href="#mempelai">Mempelai</a>
-    <a href="#waktu">Waktu</a>
-    <a href="#lokasi">Lokasi</a>
-    <a href="#amplop">Amplop</a>
-  </nav>
-
-  <main class="sections">
-    <!-- 1. Salam & Mempelai -->
-    <section id="salam" class="frame-salam">
-      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <main class="mobile-sheet">
+    <!-- 1. Salam -->
+    <section class="sec-salam">
+      <span class="corner tl"></span><span class="corner tr"></span>
       <div class="bismillah fade" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
       <div class="salam-txt fade">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
       <p class="intro fade">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
@@ -388,8 +310,7 @@
     </section>
 
     <!-- 2. Mempelai -->
-    <section id="mempelai" class="frame-mempelai">
-      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <section class="sec-mempelai">
       <div class="salam-txt fade">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
       <h2 class="fade">Mempelai</h2>
       <div class="orn fade"><i></i><b></b><i></i></div>
@@ -420,7 +341,7 @@
     </section>
 
     <!-- 3. Waktu & Detail Acara -->
-    <section id="waktu" class="frame-waktu">
+    <section class="sec-waktu">
       <div class="fade">
         <div class="eyebrow">Waktu &amp; Detail Acara</div>
         <h2>Sabtu, 9 Januari 2027</h2>
@@ -448,7 +369,7 @@
     </section>
 
     <!-- 4. Peta & Arah -->
-    <section id="lokasi" class="frame-peta">
+    <section class="sec-peta">
       <div class="fade">
         <div class="eyebrow">Lokasi Acara</div>
         <h2>Peta &amp; Arah</h2>
@@ -485,7 +406,7 @@
     </section>
 
     <!-- 5. Amplop Digital & Kado Fisik -->
-    <section id="amplop" class="frame-gift">
+    <section class="sec-gift">
       <div class="gift-header fade">
         <div class="eyebrow">Wedding Gift</div>
         <h2>Amplop Digital &amp; Kado Fisik</h2>
@@ -493,7 +414,7 @@
         <div class="orn"><i></i><b></b><i></i></div>
       </div>
 
-      <div class="sec-gift fade">
+      <div class="gift-block fade">
         <h3>Amplop Digital</h3>
         <p>Salin nomor rekening atau e-wallet sesuai kebutuhan.</p>
         <div class="gift-grid">
@@ -528,7 +449,7 @@
         </div>
       </div>
 
-      <div class="sec-gift fade">
+      <div class="gift-block fade">
         <h3>Kado Fisik</h3>
         <p>Alamat pengiriman bingkisan atau kado pernikahan.</p>
         <article class="gift-card addr-card">
@@ -541,13 +462,13 @@
           <button type="button" class="copy-btn" data-copy-target="alamatKado" data-label="Alamat Kado">Salin Alamat</button>
         </article>
       </div>
+      <span class="corner bl"></span><span class="corner br"></span>
     </section>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Countdown 9 Januari 2027 09:00 WIB
     const target = new Date('2027-01-09T09:00:00+07:00').getTime();
     const pad = n => String(n).padStart(2, '0');
     function tick() {
@@ -564,7 +485,6 @@
     tick();
     setInterval(tick, 1000);
 
-    // Fade-in observer
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -578,20 +498,6 @@
       io.observe(el);
     });
 
-    // Active nav highlight
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav a');
-    const navIo = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-        }
-      });
-    }, { threshold: 0.45 });
-    sections.forEach(sec => navIo.observe(sec));
-
-    // Copy helper + toast
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(msg) {
@@ -628,3 +534,4 @@
   </script>
 </body>
 </html>
+
