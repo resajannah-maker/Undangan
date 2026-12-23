@@ -1,4 +1,3 @@
-Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas yang sama, tanpa teks pembuka/penutup di luar kode (biar aman kalau di-copy-paste langsung ke GitHub Pages), sudah termasuk audio otomatis (dengan fallback sentuhan pertama), dan Buku Tamu + pilihan Kehadiran (Hadir / Ragu-ragu / Tidak Hadir) di bagian paling bawah.
 <!doctype html>
 <html lang="id">
 <head>
@@ -64,7 +63,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     .orn i { flex: 1; height: 1px; background: var(--gold); opacity: 0.7; }
     .orn b { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid var(--gold); }
 
-    /* 1. Salam */
     .sec-salam {
       position: relative;
       background: radial-gradient(120% 50% at 50% 0%, #fdfbff 0%, var(--bg) 62%, #ece3fa 100%);
@@ -92,7 +90,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     .p .par { font-size: 13px; line-height: 1.65; color: #5b4a85; margin-top: 6px; }
     .amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 44px; color: var(--gold); line-height: 1; margin: 14px 0; }
 
-    /* 2. Mempelai */
     .sec-mempelai {
       position: relative;
       background:
@@ -135,7 +132,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     .quote p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--deep); }
     .quote span { display: block; margin-top: 10px; font-size: 12px; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; }
 
-    /* 3. Waktu & Detail Acara */
     .sec-waktu {
       position: relative;
       background: var(--bg) url("_assets/MAHeVAsxvPE/1") center top/cover no-repeat;
@@ -168,7 +164,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     .cell b { text-shadow: 0 1px 4px rgba(255, 255, 255, 0.5); display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1; color: var(--deep); font-variant-numeric: tabular-nums; }
     .cell span { display: block; font-size: 10px; letter-spacing: 0.14em; color: var(--deep); margin-top: 4px; }
 
-    /* 4. Peta & Arah */
     .sec-peta {
       background: linear-gradient(180deg, var(--bg) 0%, #fbf8ff 22%);
       padding: 44px 26px 44px;
@@ -206,7 +201,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
       border: 1px solid rgba(59, 10, 109, 0.15);
     }
 
-    /* 5. Amplop Digital & Kado Fisik */
     .sec-gift {
       background: #fbf8ff;
       padding: 44px 22px 44px;
@@ -253,7 +247,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     .addr-card .lines { margin-top: 14px; font-size: 15px; line-height: 1.75; color: #ece4ff; }
     .addr-card .lines strong { display: block; font-weight: 600; font-size: 17px; color: #fff; }
 
-    /* 6. Buku Tamu & Kehadiran */
     .sec-guestbook {
       position: relative;
       background: linear-gradient(180deg, #fbf8ff 0%, var(--bg) 55%, #ece3fa 100%);
@@ -265,12 +258,7 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     .gb-header h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; line-height: 1.04; color: var(--deep); margin: 10px 0; }
     .gb-header .sub { font-size: 13px; line-height: 1.7; color: #5b4a85; max-width: 320px; margin: 0 auto; }
 
-    .gb-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .gb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
     .stat-box {
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(184, 145, 47, 0.35);
@@ -312,11 +300,7 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     .field input::placeholder, .field textarea::placeholder { color: rgba(230, 220, 251, 0.6); }
     .field textarea { min-height: 88px; resize: vertical; }
 
-    .rsvp-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
+    .rsvp-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .rsvp-opt { position: relative; cursor: pointer; }
     .rsvp-opt input { position: absolute; opacity: 0; pointer-events: none; }
     .rsvp-opt span {
@@ -413,7 +397,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
   <audio id="bgm" src="_assets/musik-undangan.mp3" autoplay loop playsinline preload="auto"></audio>
 
   <main class="mobile-sheet">
-    <!-- 1. Salam -->
     <section class="sec-salam">
       <span class="corner tl"></span><span class="corner tr"></span>
       <div class="bismillah fade" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
@@ -436,7 +419,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
       </div>
     </section>
 
-    <!-- 2. Mempelai -->
     <section class="sec-mempelai">
       <div class="salam-txt fade">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
       <h2 class="fade">Mempelai</h2>
@@ -467,7 +449,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
       </div>
     </section>
 
-    <!-- 3. Waktu & Detail Acara -->
     <section class="sec-waktu">
       <div class="fade">
         <div class="eyebrow">Waktu &amp; Detail Acara</div>
@@ -495,7 +476,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
       </div>
     </section>
 
-    <!-- 4. Peta & Arah -->
     <section class="sec-peta">
       <div class="fade">
         <div class="eyebrow">Lokasi Acara</div>
@@ -532,7 +512,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
       </div>
     </section>
 
-    <!-- 5. Amplop Digital & Kado Fisik -->
     <section class="sec-gift">
       <div class="gift-header fade">
         <div class="eyebrow">Wedding Gift</div>
@@ -591,7 +570,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
       </div>
     </section>
 
-    <!-- 6. Buku Tamu & Kehadiran -->
     <section class="sec-guestbook">
       <div class="gb-header fade">
         <div class="eyebrow">RSVP &amp; Ucapan</div>
@@ -646,7 +624,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Audio otomatis saat masuk halaman (dengan fallback sentuhan/scroll pertama)
     const bgm = document.getElementById('bgm');
     function tryPlayAudio() {
       if (!bgm) return;
@@ -663,7 +640,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     }
     window.addEventListener('DOMContentLoaded', tryPlayAudio);
 
-    // Countdown 9 Januari 2027 09:00 WIB
     const target = new Date('2027-01-09T09:00:00+07:00').getTime();
     const pad = n => String(n).padStart(2, '0');
     function tick() {
@@ -680,7 +656,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
     tick();
     setInterval(tick, 1000);
 
-    // Fade-in observer
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -694,7 +669,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
       io.observe(el);
     });
 
-    // Toast & copy
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(msg) {
@@ -729,7 +703,6 @@ Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas y
       });
     });
 
-    // Buku Tamu + Kehadiran (localStorage)
     const STORAGE_KEY = 'rb_guestbook_v1';
     const gbForm = document.getElementById('gbForm');
     const gbList = document.getElementById('gbList');
