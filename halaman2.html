@@ -1,3 +1,5 @@
+Langsung kita ambil opsi standalone dulu biar lu nggak buang waktu ngurusin file 404—tema ungu-emas, layout seluler menyatu, audio otomatis (dengan fallback sentuhan pertama), amplop digital, plus buku tamu & kehadiran tetap dipertahankan.
+Tinggal copas seluruh blok di bawah ke index.html (pastikan baris pertama benar-benar <!doctype html>):
 <!doctype html>
 <html lang="id">
 <head>
@@ -28,7 +30,6 @@
       justify-content: center;
       -webkit-text-size-adjust: 100%;
     }
-
     .mobile-sheet {
       position: relative;
       width: 100%;
@@ -37,14 +38,6 @@
       overflow: hidden;
       box-shadow: 0 24px 60px -24px rgba(59, 10, 109, 0.35);
     }
-
-    .fade {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .fade.in { opacity: 1; transform: none; }
-
     .corner {
       position: absolute;
       width: 76px;
@@ -57,7 +50,6 @@
     .corner.tr { top: 14px; right: 14px; border-left: 0; border-bottom: 0; border-radius: 0 22px 0 0; }
     .corner.bl { bottom: 14px; left: 14px; border-right: 0; border-top: 0; border-radius: 0 0 0 22px; }
     .corner.br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; border-radius: 0 0 22px 0; }
-
     .eyebrow { font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--v500); font-weight: 500; }
     .orn { display: flex; align-items: center; gap: 12px; justify-content: center; margin: 16px auto 24px; width: 60%; }
     .orn i { flex: 1; height: 1px; background: var(--gold); opacity: 0.7; }
@@ -82,8 +74,14 @@
       border: 2px solid rgba(184, 145, 47, 0.55);
       outline: 6px solid rgba(255, 255, 255, 0.7);
       outline-offset: -1px;
+      background: linear-gradient(160deg, #3b0a6d, #6d28d9);
+      display: grid;
+      place-items: center;
+      color: var(--cream);
     }
-    .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .art-monogram { text-align: center; padding: 20px; }
+    .art-monogram .big { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 600; line-height: 1; }
+    .art-monogram .sub { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--v300); margin-top: 8px; }
     .sec-salam .eyebrow { margin-top: 28px; }
     .sec-salam h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 48px; line-height: 1; margin-top: 8px; }
     .p .nm { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1.1; margin-top: 2px; }
@@ -92,9 +90,7 @@
 
     .sec-mempelai {
       position: relative;
-      background:
-        linear-gradient(180deg, var(--bg) 0%, rgba(251, 248, 255, 0.62) 12%, rgba(240, 233, 252, 0.68) 65%, rgba(244, 239, 252, 0.92) 100%),
-        url("_assets/MAHeVEhy_WA/1") center/cover no-repeat;
+      background: linear-gradient(180deg, var(--bg) 0%, #fbf8ff 20%, #ece3fa 100%);
       padding: 52px 26px 52px;
       text-align: center;
       display: flex;
@@ -107,26 +103,25 @@
     .person + .person { padding-top: 34px; border-top: 1px solid rgba(184, 145, 47, 0.35); width: 70%; }
     .ring {
       position: relative;
-      width: 150px;
-      height: 150px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
       padding: 7px;
       background: conic-gradient(from 200deg, var(--gold), var(--goldL), var(--gold), #8b5cf6, var(--gold));
-      box-shadow: 0 0 0 1px rgba(184, 145, 47, 0.4);
     }
-    .ring::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(139, 92, 246, 0.45); }
-    .photo { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative; background: #bbaa94; }
-    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #resaPhoto {
-      position: absolute;
-      width: 170%;
-      height: 170%;
-      left: -59.6%;
-      top: -2.7%;
-      max-width: none;
-      transform: translate(13.42px, -32.54px) scale(0.59);
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(155deg, var(--deep), var(--deep-2));
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 600;
     }
-    .person .name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; line-height: 1.15; margin-top: 18px; color: var(--deep); }
+    .person .name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; line-height: 1.15; margin-top: 18px; color: var(--deep); }
     .person .par { font-size: 13px; line-height: 1.6; color: #5b4a85; margin-top: 6px; max-width: 280px; }
     .quote { margin-top: 36px; padding: 0 6px; }
     .quote p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--deep); }
@@ -134,54 +129,32 @@
 
     .sec-waktu {
       position: relative;
-      background: var(--bg) url("_assets/MAHeVAsxvPE/1") center top/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      padding: 250px 26px 40px;
+      background: linear-gradient(180deg, #ece3fa 0%, #dfd1f8 50%, var(--bg) 100%);
+      padding: 48px 26px 44px;
       text-align: center;
     }
-    .sec-waktu::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(244, 239, 252, 0.18) 0%, rgba(244, 239, 252, 0.35) 36%, rgba(244, 239, 252, 0.92) 58%, var(--bg) 74%);
-      pointer-events: none;
-    }
-    .sec-waktu > * { position: relative; }
-    .sec-waktu .eyebrow { color: var(--deep); }
     .sec-waktu h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1.05; color: var(--deep); margin-top: 10px; }
-    .sec-waktu .orn i { background: var(--v500); opacity: 0.6; }
-    .sec-waktu .orn b { border-color: var(--v500); }
-    .slot { background: rgba(59, 10, 109, 0.36); border: 1px solid rgba(201, 182, 242, 0.45); border-radius: 20px; padding: 16px 18px; color: #fff; margin-top: 12px; }
-    .slot .k, .slot .t, .slot .s { text-shadow: 0 1px 6px rgba(42, 20, 87, 0.45); }
+    .slot { background: rgba(59, 10, 109, 0.88); border: 1px solid rgba(201, 182, 242, 0.45); border-radius: 20px; padding: 16px 18px; color: #fff; margin-top: 12px; }
     .slot .k { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--v300); }
     .slot .t { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; margin-top: 4px; }
     .slot .s { font-size: 13px; color: #e6dcfb; margin-top: 2px; }
-    .count { margin-top: 16px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 20px; padding: 14px 10px 12px; }
-    .count .h { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--deep); margin-bottom: 8px; font-weight: 500; }
+    .count { margin-top: 16px; background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(184, 145, 47, 0.5); border-radius: 20px; padding: 14px 10px 12px; }
+    .count .h { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--deep); margin-bottom: 8px; font-weight: 600; }
     .grid-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .cell { background: rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 8px 0; }
-    .cell b { text-shadow: 0 1px 4px rgba(255, 255, 255, 0.5); display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1; color: var(--deep); font-variant-numeric: tabular-nums; }
+    .cell { background: rgba(255, 255, 255, 0.85); border-radius: 14px; padding: 8px 0; }
+    .cell b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1; color: var(--deep); font-variant-numeric: tabular-nums; }
     .cell span { display: block; font-size: 10px; letter-spacing: 0.14em; color: var(--deep); margin-top: 4px; }
 
     .sec-peta {
-      background: linear-gradient(180deg, var(--bg) 0%, #fbf8ff 22%);
+      background: #fbf8ff;
       padding: 44px 26px 44px;
       text-align: center;
       color: #fff;
     }
     .sec-peta h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 52px; line-height: 1; color: var(--deep); margin: 12px 0 0; }
-    .sec-peta .orn i { background: var(--v500); opacity: 0.6; }
-    .sec-peta .orn b { border-color: var(--v500); background: var(--bg); }
-    .map { position: relative; background: var(--cream); border-radius: 22px; height: 230px; overflow: hidden; border: 1px solid rgba(59, 10, 109, 0.12); }
+    .map { position: relative; background: var(--cream); border-radius: 22px; height: 220px; overflow: hidden; border: 1px solid rgba(59, 10, 109, 0.12); }
     .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); width: 44px; height: 44px; animation: bob 1.8s ease-in-out infinite; }
-    .pin svg { position: static; width: 44px; height: 44px; }
-    .pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 26px; height: 10px; margin-left: -13px; border-radius: 50%; background: rgba(59, 10, 109, 0.35); animation: shadow 1.8s ease-in-out infinite; }
-    .pin-ring { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--deep); animation: ring 1.8s ease-out infinite; pointer-events: none; }
-    @keyframes bob { 0%, 100% { transform: translate(-50%, -100%); } 50% { transform: translate(-50%, -125%); } }
-    @keyframes shadow { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(0.6); opacity: 0.3; } }
-    @keyframes ring { 0% { transform: scale(0.6); opacity: 0.8; } 100% { transform: scale(2.4); opacity: 0; } }
+    .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); width: 44px; height: 44px; }
     .loc-card { margin-top: 18px; background: var(--deep); border-radius: 22px; padding: 24px 22px; text-align: center; }
     .loc-card .k { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--v300); }
     .loc-card .place { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1.1; margin-top: 8px; }
@@ -219,14 +192,13 @@
       border: 1px solid rgba(201, 182, 242, 0.35);
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 20px 44px -24px rgba(59, 10, 109, 0.75);
       display: flex;
       flex-direction: column;
     }
     .bank { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.1; }
     .kind { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--v300); margin-bottom: 10px; }
     .num { font-size: 19px; font-weight: 500; letter-spacing: 0.06em; margin-top: 16px; overflow-wrap: anywhere; }
-    .an { font-size: 13px; color: var(--v300); margin-top: 6px; overflow-wrap: anywhere; }
+    .an { font-size: 13px; color: var(--v300); margin-top: 6px; }
     .copy-btn {
       margin-top: 20px;
       font: inherit;
@@ -242,8 +214,6 @@
       cursor: pointer;
       width: 100%;
     }
-    .copy-btn.done { background: #fff; }
-    .addr-card { padding: 24px; }
     .addr-card .lines { margin-top: 14px; font-size: 15px; line-height: 1.75; color: #ece4ff; }
     .addr-card .lines strong { display: block; font-weight: 600; font-size: 17px; color: #fff; }
 
@@ -257,10 +227,9 @@
     .gb-header { text-align: center; margin-bottom: 22px; }
     .gb-header h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; line-height: 1.04; color: var(--deep); margin: 10px 0; }
     .gb-header .sub { font-size: 13px; line-height: 1.7; color: #5b4a85; max-width: 320px; margin: 0 auto; }
-
     .gb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
     .stat-box {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.8);
       border: 1px solid rgba(184, 145, 47, 0.35);
       border-radius: 16px;
       padding: 10px 6px;
@@ -268,24 +237,15 @@
     }
     .stat-box b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 26px; line-height: 1; color: var(--deep); }
     .stat-box span { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #5b4a85; margin-top: 4px; }
-
     .gb-form {
       background: linear-gradient(160deg, var(--deep), var(--deep-2));
       border: 1px solid rgba(201, 182, 242, 0.35);
       border-radius: 24px;
       padding: 22px;
       color: #fff;
-      box-shadow: 0 20px 44px -24px rgba(59, 10, 109, 0.75);
     }
     .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--v300);
-      margin-bottom: 7px;
-    }
+    .field label { display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--v300); margin-bottom: 7px; }
     .field input, .field textarea {
       width: 100%;
       border: 1px solid rgba(201, 182, 242, 0.35);
@@ -297,11 +257,9 @@
       font-size: 14px;
       outline: none;
     }
-    .field input::placeholder, .field textarea::placeholder { color: rgba(230, 220, 251, 0.6); }
     .field textarea { min-height: 88px; resize: vertical; }
-
     .rsvp-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .rsvp-opt { position: relative; cursor: pointer; }
+    .rsvp-opt { cursor: pointer; }
     .rsvp-opt input { position: absolute; opacity: 0; pointer-events: none; }
     .rsvp-opt span {
       display: block;
@@ -313,15 +271,8 @@
       color: var(--v100);
       font-size: 12px;
       font-weight: 500;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    .rsvp-opt input:checked + span {
-      background: var(--v100);
-      color: var(--deep);
-      border-color: var(--goldL);
-      font-weight: 600;
-    }
-
+    .rsvp-opt input:checked + span { background: var(--v100); color: var(--deep); font-weight: 600; }
     .submit-btn {
       width: 100%;
       margin-top: 6px;
@@ -337,25 +288,11 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-
     .gb-list { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
-    .gb-item {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(59, 10, 109, 0.12);
-      border-radius: 18px;
-      padding: 15px 16px;
-    }
+    .gb-item { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(59, 10, 109, 0.12); border-radius: 18px; padding: 15px 16px; }
     .gb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .gb-name { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; color: var(--deep); }
-    .badge {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 99px;
-      white-space: nowrap;
-    }
+    .badge { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; }
     .badge.hadir { background: #e5dcff; color: var(--deep); }
     .badge.ragu { background: #f8ecc9; color: #7a5808; }
     .badge.tidak { background: #eee8f6; color: #5b4a85; }
@@ -372,25 +309,12 @@
       font-size: 14px;
       padding: 12px 22px;
       border-radius: 99px;
-      box-shadow: 0 14px 30px -10px rgba(59, 10, 109, 0.7);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.35s, transform 0.35s;
       z-index: 99;
-      max-width: 90vw;
-      text-align: center;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    @media (max-width: 405px) {
-      body { background: var(--bg); }
-      .mobile-sheet { box-shadow: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .fade { transition: none; opacity: 1; transform: none; }
-      .pin, .pin::after, .pin-ring { animation: none; }
-    }
   </style>
 </head>
 <body>
@@ -399,73 +323,66 @@
   <main class="mobile-sheet">
     <section class="sec-salam">
       <span class="corner tl"></span><span class="corner tr"></span>
-      <div class="bismillah fade" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-      <div class="salam-txt fade">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
-      <p class="intro fade">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
-      <div class="art fade">
-        <img src="_assets/MAHeVSMXHyA/1" alt="Ilustrasi Budi Haryanto dan Resa Raudotul Jannah dalam busana pengantin">
+      <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="salam-txt">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
+      <p class="intro">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+      <div class="art">
+        <div class="art-monogram">
+          <div class="big">R &amp; B</div>
+          <div class="sub">9 Januari 2027</div>
+        </div>
       </div>
-      <div class="eyebrow fade">Kedua Mempelai</div>
-      <h1 class="fade">R &amp; B</h1>
-      <div class="orn fade"><i></i><b></b><i></i></div>
-      <div class="p fade">
+      <div class="eyebrow">Kedua Mempelai</div>
+      <h1>R &amp; B</h1>
+      <div class="orn"><i></i><b></b><i></i></div>
+      <div class="p">
         <div class="nm">Resa Raudotul Jannah</div>
         <div class="par">Putri dari Bapak Hatibi<br>&amp; Ibu Ayu Rohamah (Ene)</div>
       </div>
-      <div class="amp fade">&amp;</div>
-      <div class="p fade">
+      <div class="amp">&amp;</div>
+      <div class="p">
         <div class="nm">Budi Haryanto</div>
         <div class="par">Putra dari Bapak Yushanto<br>&amp; Almarhumah Ibu Jubaedah</div>
       </div>
     </section>
 
     <section class="sec-mempelai">
-      <div class="salam-txt fade">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
-      <h2 class="fade">Mempelai</h2>
-      <div class="orn fade"><i></i><b></b><i></i></div>
+      <div class="salam-txt">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
+      <h2>Mempelai</h2>
+      <div class="orn"><i></i><b></b><i></i></div>
       <div class="pair">
-        <div class="person fade">
-          <div class="ring">
-            <div class="photo">
-              <img id="resaPhoto" src="_assets/MAHeVImV8iw/1" alt="Resa Raudotul Jannah">
-            </div>
-          </div>
+        <div class="person">
+          <div class="ring"><div class="avatar">R</div></div>
           <div class="name">Resa Raudotul Jannah</div>
           <div class="par">Putri dari Bapak Hatibi &amp; Ibu Ayu Rohamah (Ene)</div>
         </div>
-        <div class="person fade">
-          <div class="ring">
-            <div class="photo">
-              <img src="_assets/MAHeVLiPJIk/1" alt="Budi Haryanto">
-            </div>
-          </div>
+        <div class="person">
+          <div class="ring"><div class="avatar">B</div></div>
           <div class="name">Budi Haryanto</div>
           <div class="par">Putra dari Bapak Yushanto &amp; Almarhumah Ibu Jubaedah</div>
         </div>
       </div>
-      <div class="quote fade">
+      <div class="quote">
         <p>"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
         <span>QS. Ar-Rum: 21</span>
       </div>
     </section>
 
     <section class="sec-waktu">
-      <div class="fade">
-        <div class="eyebrow">Waktu &amp; Detail Acara</div>
-        <h2>Sabtu, 9 Januari 2027</h2>
-      </div>
-      <div class="orn fade"><i></i><b></b><i></i></div>
-      <div class="slot fade">
+      <div class="eyebrow">Waktu &amp; Detail Acara</div>
+      <h2>Sabtu, 9 Januari 2027</h2>
+      <div class="orn"><i></i><b></b><i></i></div>
+      <div class="slot">
         <div class="k">Akad Nikah</div>
         <div class="t">09:00 WIB</div>
         <div class="s">s/d Selesai</div>
       </div>
-      <div class="slot fade">
+      <div class="slot">
         <div class="k">Resepsi</div>
         <div class="t">10:00 WIB</div>
         <div class="s">s/d Selesai</div>
       </div>
-      <div class="count fade">
+      <div class="count">
         <div class="h">Hitung Mundur</div>
         <div class="grid-count">
           <div class="cell"><b id="d">00</b><span>HARI</span></div>
@@ -477,24 +394,16 @@
     </section>
 
     <section class="sec-peta">
-      <div class="fade">
-        <div class="eyebrow">Lokasi Acara</div>
-        <h2>Peta &amp; Arah</h2>
-        <div class="orn"><i></i><b></b><i></i></div>
-      </div>
-      <div class="map fade" role="img" aria-label="Ilustrasi peta lokasi acara">
-        <svg viewBox="0 0 340 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="340" height="230" fill="#f6ead2" />
-          <path d="M-10 170 C 60 150, 110 190, 180 165 S 300 140, 350 160" stroke="#c9b6f2" stroke-width="14" fill="none" stroke-linecap="round" />
-          <path d="M120 -10 L 150 240" stroke="#ffffff" stroke-width="10" fill="none" />
-          <path d="M-10 70 L 350 95" stroke="#ffffff" stroke-width="9" fill="none" />
-          <path d="M230 -10 L 205 240" stroke="#ffffff" stroke-width="6" fill="none" />
-          <rect x="22" y="22" width="70" height="40" rx="8" fill="#e9dcc0" />
-          <rect x="250" y="120" width="62" height="46" rx="8" fill="#e9dcc0" />
-          <rect x="170" y="20" width="44" height="36" rx="8" fill="#ddcfb0" />
-          <circle cx="260" cy="40" r="16" fill="#d9e6c8" />
+      <div class="eyebrow">Lokasi Acara</div>
+      <h2>Peta &amp; Arah</h2>
+      <div class="orn"><i></i><b></b><i></i></div>
+      <div class="map">
+        <svg viewBox="0 0 340 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="340" height="220" fill="#f6ead2" />
+          <path d="M-10 165 C 60 145, 110 185, 180 160 S 300 135, 350 155" stroke="#c9b6f2" stroke-width="14" fill="none" />
+          <path d="M120 -10 L 150 230" stroke="#ffffff" stroke-width="10" fill="none" />
+          <path d="M-10 68 L 350 92" stroke="#ffffff" stroke-width="9" fill="none" />
         </svg>
-        <span class="pin-ring" aria-hidden="true"></span>
         <div class="pin">
           <svg viewBox="0 0 44 44" aria-hidden="true">
             <path d="M22 2C12.6 2 5 9.6 5 19c0 12.6 17 23 17 23s17-10.4 17-23C39 9.6 31.4 2 22 2z" fill="#3b0a6d" />
@@ -502,25 +411,24 @@
           </svg>
         </div>
       </div>
-      <div class="loc-card fade">
+      <div class="loc-card">
         <div class="k">Tempat</div>
         <div class="place">Kediaman Mempelai Wanita / Rumah</div>
         <div class="addr">KP.Sumur, Rt.009/Rw.002, DS.Winong, Kec.Mancak<br>Kab.Serang, Prov.Banten</div>
       </div>
-      <div class="btn-wrap fade">
-        <a class="btn-link" href="https://goo.gl/maps/FrkfbMX1xBDJ2GbC6?g_st=ac" target="_blank" rel="noopener" id="mapBtn">Buka Google Maps</a>
+      <div class="btn-wrap">
+        <a class="btn-link" href="https://goo.gl/maps/FrkfbMX1xBDJ2GbC6?g_st=ac" target="_blank" rel="noopener">Buka Google Maps</a>
       </div>
     </section>
 
     <section class="sec-gift">
-      <div class="gift-header fade">
+      <div class="gift-header">
         <div class="eyebrow">Wedding Gift</div>
         <h2>Amplop Digital &amp; Kado Fisik</h2>
-        <p class="sub">Doa restu Anda merupakan karunia terindah bagi kami. Jika berkenan berbagi tanda kasih, silakan gunakan informasi di bawah ini.</p>
+        <p class="sub">Doa restu Anda merupakan karunia terindah bagi kami.</p>
         <div class="orn"><i></i><b></b><i></i></div>
       </div>
-
-      <div class="gift-block fade">
+      <div class="gift-block">
         <h3>Amplop Digital</h3>
         <p>Salin nomor rekening atau e-wallet sesuai kebutuhan.</p>
         <div class="gift-grid">
@@ -554,8 +462,7 @@
           </article>
         </div>
       </div>
-
-      <div class="gift-block fade">
+      <div class="gift-block">
         <h3>Kado Fisik</h3>
         <p>Alamat pengiriman bingkisan atau kado pernikahan.</p>
         <article class="gift-card addr-card">
@@ -571,51 +478,36 @@
     </section>
 
     <section class="sec-guestbook">
-      <div class="gb-header fade">
+      <div class="gb-header">
         <div class="eyebrow">RSVP &amp; Ucapan</div>
         <h2>Buku Tamu</h2>
         <p class="sub">Konfirmasi kehadiran serta tuliskan doa dan ucapan terbaik untuk kami.</p>
         <div class="orn"><i></i><b></b><i></i></div>
       </div>
-
-      <div class="gb-stats fade">
+      <div class="gb-stats">
         <div class="stat-box"><b id="cntHadir">0</b><span>Hadir</span></div>
         <div class="stat-box"><b id="cntRagu">0</b><span>Ragu-ragu</span></div>
         <div class="stat-box"><b id="cntTidak">0</b><span>Tidak Hadir</span></div>
       </div>
-
-      <form class="gb-form fade" id="gbForm">
+      <form class="gb-form" id="gbForm">
         <div class="field">
           <label for="guestName">Nama Tamu</label>
           <input id="guestName" type="text" placeholder="Contoh: Rina &amp; Keluarga" required>
         </div>
-
         <div class="field">
           <label>Konfirmasi Kehadiran</label>
           <div class="rsvp-group" role="radiogroup" aria-label="Konfirmasi Kehadiran">
-            <label class="rsvp-opt">
-              <input type="radio" name="kehadiran" value="Hadir" checked>
-              <span>Hadir</span>
-            </label>
-            <label class="rsvp-opt">
-              <input type="radio" name="kehadiran" value="Ragu-ragu">
-              <span>Ragu-ragu</span>
-            </label>
-            <label class="rsvp-opt">
-              <input type="radio" name="kehadiran" value="Tidak Hadir">
-              <span>Tidak Hadir</span>
-            </label>
+            <label class="rsvp-opt"><input type="radio" name="kehadiran" value="Hadir" checked><span>Hadir</span></label>
+            <label class="rsvp-opt"><input type="radio" name="kehadiran" value="Ragu-ragu"><span>Ragu-ragu</span></label>
+            <label class="rsvp-opt"><input type="radio" name="kehadiran" value="Tidak Hadir"><span>Tidak Hadir</span></label>
           </div>
         </div>
-
         <div class="field">
           <label for="guestMsg">Ucapan &amp; Doa</label>
           <textarea id="guestMsg" placeholder="Tuliskan ucapan hangat untuk Resa &amp; Budi..." required></textarea>
         </div>
-
         <button type="submit" class="submit-btn">Kirim Ucapan</button>
       </form>
-
       <div class="gb-list" id="gbList"></div>
       <span class="corner bl"></span><span class="corner br"></span>
     </section>
@@ -656,19 +548,6 @@
     tick();
     setInterval(tick, 1000);
 
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade').forEach((el, i) => {
-      el.style.transitionDelay = (Math.min(i, 4) * 0.12) + 's';
-      io.observe(el);
-    });
-
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(msg) {
@@ -682,9 +561,8 @@
         const targetEl = document.getElementById(btn.dataset.copyTarget);
         if (!targetEl) return;
         const text = targetEl.innerText.replace(/\s+/g, ' ').trim();
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch {
+        try { await navigator.clipboard.writeText(text); }
+        catch {
           const ta = document.createElement('textarea');
           ta.value = text;
           document.body.appendChild(ta);
@@ -692,88 +570,44 @@
           document.execCommand('copy');
           ta.remove();
         }
-        const prev = btn.textContent;
-        btn.textContent = 'Tersalin';
-        btn.classList.add('done');
         showToast(`${btn.dataset.label} berhasil disalin`);
-        setTimeout(() => {
-          btn.textContent = prev;
-          btn.classList.remove('done');
-        }, 1800);
       });
     });
 
     const STORAGE_KEY = 'rb_guestbook_v1';
     const gbForm = document.getElementById('gbForm');
     const gbList = document.getElementById('gbList');
+    const loadEntries = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } };
+    const saveEntries = list => localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    const badgeClass = s => s === 'Hadir' ? 'hadir' : s === 'Ragu-ragu' ? 'ragu' : 'tidak';
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-    function loadEntries() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch {
-        return [];
-      }
-    }
-    function saveEntries(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-    function badgeClass(status) {
-      if (status === 'Hadir') return 'hadir';
-      if (status === 'Ragu-ragu') return 'ragu';
-      return 'tidak';
-    }
     function renderGuestbook() {
       const list = loadEntries();
-      const hadir = list.filter(i => i.kehadiran === 'Hadir').length;
-      const ragu = list.filter(i => i.kehadiran === 'Ragu-ragu').length;
-      const tidak = list.filter(i => i.kehadiran === 'Tidak Hadir').length;
-      document.getElementById('cntHadir').textContent = hadir;
-      document.getElementById('cntRagu').textContent = ragu;
-      document.getElementById('cntTidak').textContent = tidak;
-
-      if (!list.length) {
-        gbList.innerHTML = '<div class="gb-item"><div class="gb-msg">Belum ada ucapan. Jadilah yang pertama menuliskan doa dan kehadiran.</div></div>';
-        return;
-      }
-      gbList.innerHTML = list.map(item => `
+      document.getElementById('cntHadir').textContent = list.filter(i => i.kehadiran === 'Hadir').length;
+      document.getElementById('cntRagu').textContent = list.filter(i => i.kehadiran === 'Ragu-ragu').length;
+      document.getElementById('cntTidak').textContent = list.filter(i => i.kehadiran === 'Tidak Hadir').length;
+      gbList.innerHTML = list.length ? list.map(i => `
         <article class="gb-item">
-          <div class="gb-top">
-            <div class="gb-name">${escapeHtml(item.nama)}</div>
-            <span class="badge ${badgeClass(item.kehadiran)}">${escapeHtml(item.kehadiran)}</span>
-          </div>
-          <div class="gb-msg">${escapeHtml(item.pesan)}</div>
-          <div class="gb-time">${escapeHtml(item.waktu)}</div>
+          <div class="gb-top"><div class="gb-name">${esc(i.nama)}</div><span class="badge ${badgeClass(i.kehadiran)}">${esc(i.kehadiran)}</span></div>
+          <div class="gb-msg">${esc(i.pesan)}</div>
+          <div class="gb-time">${esc(i.waktu)}</div>
         </article>
-      `).join('');
+      `).join('') : '<div class="gb-item"><div class="gb-msg">Belum ada ucapan. Jadilah yang pertama menuliskan doa dan kehadiran.</div></div>';
     }
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
     gbForm.addEventListener('submit', e => {
       e.preventDefault();
       const nama = document.getElementById('guestName').value.trim();
       const pesan = document.getElementById('guestMsg').value.trim();
       const kehadiran = (gbForm.querySelector('input[name="kehadiran"]:checked') || {}).value || 'Hadir';
       if (!nama || !pesan) return;
-
       const list = loadEntries();
-      list.unshift({
-        nama,
-        kehadiran,
-        pesan,
-        waktu: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
-      });
+      list.unshift({ nama, kehadiran, pesan, waktu: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) });
       saveEntries(list);
       renderGuestbook();
       gbForm.reset();
       showToast('Ucapan & kehadiran tersimpan');
     });
-
     renderGuestbook();
   </script>
 </body>
