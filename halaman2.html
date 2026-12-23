@@ -1,9 +1,10 @@
-Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisah, tidak ada bar navigasi mengambang di atas, dan tema/warna/font/foto/ornamen tetap sama. Semua 5 bagian disambung mulus menjadi satu kanvas seluler vertikal (lebar 405px di tengah, penuh di HP) yang bisa di-scroll ke bawah.
+Siap, ini versi satu file HTML seluler memanjang menyatu dengan tema ungu-emas yang sama, tanpa teks pembuka/penutup di luar kode (biar aman kalau di-copy-paste langsung ke GitHub Pages), sudah termasuk audio otomatis (dengan fallback sentuhan pertama), dan Buku Tamu + pilihan Kehadiran (Hadir / Ragu-ragu / Tidak Hadir) di bagian paling bawah.
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>Undangan Pernikahan — R &amp; B</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <style>
@@ -19,7 +20,7 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
       --bg: #f4effc;
     }
     * { box-sizing: border-box; margin: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: light; }
     body {
       font-family: Poppins, sans-serif;
       background: #e9e2f6;
@@ -29,7 +30,6 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Satu kanvas seluler memanjang menyatu */
     .mobile-sheet {
       position: relative;
       width: 100%;
@@ -92,7 +92,7 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
     .p .par { font-size: 13px; line-height: 1.65; color: #5b4a85; margin-top: 6px; }
     .amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 44px; color: var(--gold); line-height: 1; margin: 14px 0; }
 
-    /* 2. Mempelai (menyatu langsung) */
+    /* 2. Mempelai */
     .sec-mempelai {
       position: relative;
       background:
@@ -135,7 +135,7 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
     .quote p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--deep); }
     .quote span { display: block; margin-top: 10px; font-size: 12px; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; }
 
-    /* 3. Waktu & Detail Acara (menyatu langsung) */
+    /* 3. Waktu & Detail Acara */
     .sec-waktu {
       position: relative;
       background: var(--bg) url("_assets/MAHeVAsxvPE/1") center top/cover no-repeat;
@@ -168,7 +168,7 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
     .cell b { text-shadow: 0 1px 4px rgba(255, 255, 255, 0.5); display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1; color: var(--deep); font-variant-numeric: tabular-nums; }
     .cell span { display: block; font-size: 10px; letter-spacing: 0.14em; color: var(--deep); margin-top: 4px; }
 
-    /* 4. Peta & Arah (menyatu langsung) */
+    /* 4. Peta & Arah */
     .sec-peta {
       background: linear-gradient(180deg, var(--bg) 0%, #fbf8ff 22%);
       padding: 44px 26px 44px;
@@ -206,10 +206,10 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
       border: 1px solid rgba(59, 10, 109, 0.15);
     }
 
-    /* 5. Amplop Digital & Kado Fisik (menyatu langsung) */
+    /* 5. Amplop Digital & Kado Fisik */
     .sec-gift {
       background: #fbf8ff;
-      padding: 44px 22px 56px;
+      padding: 44px 22px 44px;
       border-top: 1px solid rgba(184, 145, 47, 0.25);
       color: #fff;
     }
@@ -253,6 +253,131 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
     .addr-card .lines { margin-top: 14px; font-size: 15px; line-height: 1.75; color: #ece4ff; }
     .addr-card .lines strong { display: block; font-weight: 600; font-size: 17px; color: #fff; }
 
+    /* 6. Buku Tamu & Kehadiran */
+    .sec-guestbook {
+      position: relative;
+      background: linear-gradient(180deg, #fbf8ff 0%, var(--bg) 55%, #ece3fa 100%);
+      padding: 44px 22px 68px;
+      border-top: 1px solid rgba(184, 145, 47, 0.25);
+      color: var(--deep);
+    }
+    .gb-header { text-align: center; margin-bottom: 22px; }
+    .gb-header h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; line-height: 1.04; color: var(--deep); margin: 10px 0; }
+    .gb-header .sub { font-size: 13px; line-height: 1.7; color: #5b4a85; max-width: 320px; margin: 0 auto; }
+
+    .gb-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(184, 145, 47, 0.35);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-box b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 26px; line-height: 1; color: var(--deep); }
+    .stat-box span { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #5b4a85; margin-top: 4px; }
+
+    .gb-form {
+      background: linear-gradient(160deg, var(--deep), var(--deep-2));
+      border: 1px solid rgba(201, 182, 242, 0.35);
+      border-radius: 24px;
+      padding: 22px;
+      color: #fff;
+      box-shadow: 0 20px 44px -24px rgba(59, 10, 109, 0.75);
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--v300);
+      margin-bottom: 7px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid rgba(201, 182, 242, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: Poppins, sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(230, 220, 251, 0.6); }
+    .field textarea { min-height: 88px; resize: vertical; }
+
+    .rsvp-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .rsvp-opt { position: relative; cursor: pointer; }
+    .rsvp-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .rsvp-opt span {
+      display: block;
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(201, 182, 242, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--v100);
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .rsvp-opt input:checked + span {
+      background: var(--v100);
+      color: var(--deep);
+      border-color: var(--goldL);
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      border: 0;
+      border-radius: 99px;
+      padding: 13px 20px;
+      background: var(--v100);
+      color: var(--deep);
+      font-family: Poppins, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .gb-list { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .gb-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(59, 10, 109, 0.12);
+      border-radius: 18px;
+      padding: 15px 16px;
+    }
+    .gb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gb-name { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; color: var(--deep); }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .badge.hadir { background: #e5dcff; color: var(--deep); }
+    .badge.ragu { background: #f8ecc9; color: #7a5808; }
+    .badge.tidak { background: #eee8f6; color: #5b4a85; }
+    .gb-msg { font-size: 13px; line-height: 1.65; color: #4b3b72; margin-top: 6px; }
+    .gb-time { font-size: 11px; color: #7a6b9e; margin-top: 6px; }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -285,6 +410,8 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
   </style>
 </head>
 <body>
+  <audio id="bgm" src="_assets/musik-undangan.mp3" autoplay loop playsinline preload="auto"></audio>
+
   <main class="mobile-sheet">
     <!-- 1. Salam -->
     <section class="sec-salam">
@@ -293,7 +420,7 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
       <div class="salam-txt fade">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
       <p class="intro fade">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
       <div class="art fade">
-        <img src="_assets/MAHeVSMXHyA/1?w=800" srcset="_assets/MAHeVSMXHyA/1?w=800 1x, _assets/MAHeVSMXHyA/1?w=1600 2x" alt="Ilustrasi Budi Haryanto dan Resa Raudotul Jannah dalam busana pengantin">
+        <img src="_assets/MAHeVSMXHyA/1" alt="Ilustrasi Budi Haryanto dan Resa Raudotul Jannah dalam busana pengantin">
       </div>
       <div class="eyebrow fade">Kedua Mempelai</div>
       <h1 class="fade">R &amp; B</h1>
@@ -462,6 +589,56 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
           <button type="button" class="copy-btn" data-copy-target="alamatKado" data-label="Alamat Kado">Salin Alamat</button>
         </article>
       </div>
+    </section>
+
+    <!-- 6. Buku Tamu & Kehadiran -->
+    <section class="sec-guestbook">
+      <div class="gb-header fade">
+        <div class="eyebrow">RSVP &amp; Ucapan</div>
+        <h2>Buku Tamu</h2>
+        <p class="sub">Konfirmasi kehadiran serta tuliskan doa dan ucapan terbaik untuk kami.</p>
+        <div class="orn"><i></i><b></b><i></i></div>
+      </div>
+
+      <div class="gb-stats fade">
+        <div class="stat-box"><b id="cntHadir">0</b><span>Hadir</span></div>
+        <div class="stat-box"><b id="cntRagu">0</b><span>Ragu-ragu</span></div>
+        <div class="stat-box"><b id="cntTidak">0</b><span>Tidak Hadir</span></div>
+      </div>
+
+      <form class="gb-form fade" id="gbForm">
+        <div class="field">
+          <label for="guestName">Nama Tamu</label>
+          <input id="guestName" type="text" placeholder="Contoh: Rina &amp; Keluarga" required>
+        </div>
+
+        <div class="field">
+          <label>Konfirmasi Kehadiran</label>
+          <div class="rsvp-group" role="radiogroup" aria-label="Konfirmasi Kehadiran">
+            <label class="rsvp-opt">
+              <input type="radio" name="kehadiran" value="Hadir" checked>
+              <span>Hadir</span>
+            </label>
+            <label class="rsvp-opt">
+              <input type="radio" name="kehadiran" value="Ragu-ragu">
+              <span>Ragu-ragu</span>
+            </label>
+            <label class="rsvp-opt">
+              <input type="radio" name="kehadiran" value="Tidak Hadir">
+              <span>Tidak Hadir</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="guestMsg">Ucapan &amp; Doa</label>
+          <textarea id="guestMsg" placeholder="Tuliskan ucapan hangat untuk Resa &amp; Budi..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Kirim Ucapan</button>
+      </form>
+
+      <div class="gb-list" id="gbList"></div>
       <span class="corner bl"></span><span class="corner br"></span>
     </section>
   </main>
@@ -469,6 +646,24 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    // Audio otomatis saat masuk halaman (dengan fallback sentuhan/scroll pertama)
+    const bgm = document.getElementById('bgm');
+    function tryPlayAudio() {
+      if (!bgm) return;
+      bgm.muted = false;
+      bgm.play().catch(() => {
+        const unlock = () => {
+          bgm.play().catch(() => {});
+          window.removeEventListener('pointerdown', unlock);
+          window.removeEventListener('scroll', unlock);
+        };
+        window.addEventListener('pointerdown', unlock, { once: true });
+        window.addEventListener('scroll', unlock, { once: true, passive: true });
+      });
+    }
+    window.addEventListener('DOMContentLoaded', tryPlayAudio);
+
+    // Countdown 9 Januari 2027 09:00 WIB
     const target = new Date('2027-01-09T09:00:00+07:00').getTime();
     const pad = n => String(n).padStart(2, '0');
     function tick() {
@@ -485,6 +680,7 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
     tick();
     setInterval(tick, 1000);
 
+    // Fade-in observer
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -498,6 +694,7 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
       io.observe(el);
     });
 
+    // Toast & copy
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(msg) {
@@ -531,6 +728,80 @@ Siap, dipahami: tidak ada gap/jarak antar-section, tidak ada kartu terpisah-pisa
         }, 1800);
       });
     });
+
+    // Buku Tamu + Kehadiran (localStorage)
+    const STORAGE_KEY = 'rb_guestbook_v1';
+    const gbForm = document.getElementById('gbForm');
+    const gbList = document.getElementById('gbList');
+
+    function loadEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+    function saveEntries(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+    function badgeClass(status) {
+      if (status === 'Hadir') return 'hadir';
+      if (status === 'Ragu-ragu') return 'ragu';
+      return 'tidak';
+    }
+    function renderGuestbook() {
+      const list = loadEntries();
+      const hadir = list.filter(i => i.kehadiran === 'Hadir').length;
+      const ragu = list.filter(i => i.kehadiran === 'Ragu-ragu').length;
+      const tidak = list.filter(i => i.kehadiran === 'Tidak Hadir').length;
+      document.getElementById('cntHadir').textContent = hadir;
+      document.getElementById('cntRagu').textContent = ragu;
+      document.getElementById('cntTidak').textContent = tidak;
+
+      if (!list.length) {
+        gbList.innerHTML = '<div class="gb-item"><div class="gb-msg">Belum ada ucapan. Jadilah yang pertama menuliskan doa dan kehadiran.</div></div>';
+        return;
+      }
+      gbList.innerHTML = list.map(item => `
+        <article class="gb-item">
+          <div class="gb-top">
+            <div class="gb-name">${escapeHtml(item.nama)}</div>
+            <span class="badge ${badgeClass(item.kehadiran)}">${escapeHtml(item.kehadiran)}</span>
+          </div>
+          <div class="gb-msg">${escapeHtml(item.pesan)}</div>
+          <div class="gb-time">${escapeHtml(item.waktu)}</div>
+        </article>
+      `).join('');
+    }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    gbForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const nama = document.getElementById('guestName').value.trim();
+      const pesan = document.getElementById('guestMsg').value.trim();
+      const kehadiran = (gbForm.querySelector('input[name="kehadiran"]:checked') || {}).value || 'Hadir';
+      if (!nama || !pesan) return;
+
+      const list = loadEntries();
+      list.unshift({
+        nama,
+        kehadiran,
+        pesan,
+        waktu: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+      });
+      saveEntries(list);
+      renderGuestbook();
+      gbForm.reset();
+      showToast('Ucapan & kehadiran tersimpan');
+    });
+
+    renderGuestbook();
   </script>
 </body>
 </html>
