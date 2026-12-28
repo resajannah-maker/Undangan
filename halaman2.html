@@ -299,4 +299,292 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,8
 .sec>h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--deep)}
 .sec>p{font-size:14px;color:#6a5a92;margin:4px 0 20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:linear-gradient(160deg,var(--deep),#2a0650);border:1px solid rgba(201,182,242,.35);border-radius:24px;padding:24px;box-shadow:0 20px 44px -24px rgba(5
+.card{background:linear-gradient(160deg,var(--deep),#2a0650);border:1px solid rgba(201,182,242,.35);border-radius:24px;padding:24px;box-shadow:0 20px 44px -24px rgba(59,10,109,.75);display:flex;flex-direction:column}
+.bank{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;line-height:1.1}
+.kind{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--v300);margin-bottom:10px}
+.num{font-size:19px;font-weight:500;letter-spacing:.06em;margin-top:18px;overflow-wrap:anywhere}
+.an{font-size:13px;color:var(--v300);margin-top:6px;overflow-wrap:anywhere}
+.btn{margin-top:22px;font:inherit;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);background:var(--v100);border:0;border-radius:99px;padding:12px 20px;cursor:pointer;align-self:flex-start}
+.btn:hover{background:#fff}.btn.done{background:#fff}
+.addr{padding:28px}
+.addr .lines{margin-top:14px;font-size:15px;line-height:1.75;color:#ece4ff}
+.addr .lines strong{display:block;font-weight:600;font-size:17px;color:#fff}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--deep);color:#fff;font-size:14px;padding:12px 22px;border-radius:99px;box-shadow:0 14px 30px -10px rgba(59,10,109,.7);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:9;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){:host{padding:36px 14px 80px}.grid{grid-template-columns:1fr}.card{padding:20px;border-radius:20px}.sec>h2{font-size:28px}.btn{width:100%;align-self:stretch}}
+@media(prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}}
+
+:host{min-height:0 !important}</style>
+   <div class="wrap">
+    <header class="fade">
+     <div class="eyebrow">Tanda Kasih</div>
+     <h1>Amplop Digital &amp; Kado Fisik</h1>
+     <p class="sub">Doa restu Anda adalah hadiah terindah bagi kami. Namun jika berkenan memberi tanda kasih, Anda dapat melalui pilihan berikut.</p>
+     <div class="orn">
+      <i></i><b></b><i></i>
+     </div>
+    </header>
+    <section class="sec">
+     <h2 class="fade">Kado Digital</h2>
+     <p class="fade">Ketuk tombol Salin untuk menyalin nomor tujuan.</p>
+     <div class="grid" id="grid"></div>
+    </section>
+    <section class="sec">
+     <h2 class="fade">Kado Fisik</h2>
+     <p class="fade">Kirimkan hadiah ke alamat berikut.</p>
+     <div class="card addr fade">
+      <div class="kind">Alamat Pengiriman</div>
+      <div class="bank">Penerima Hadiah</div>
+      <div class="lines" id="addr">
+       <strong>Resa Raudotul Jannah</strong>Kp. Sumur, Ds. Winong, Kec. Mancak
+       <br>
+       Kab. Serang, Banten 42165
+       <br>
+       081586863468
+      </div>
+      <button class="btn" data-copy="addr" data-msg="Alamat tersalin">Salin Alamat</button>
+     </div>
+    </section>
+   </div>
+   <div class="toast" id="toast" role="status"></div>
+  </template>
+  <template id="t6">
+   <style>:host{color-scheme:light;background:transparent}
+:host{--v900:#2a1457;--v800:#3b1d7a;--v700:#5b2ea6;--v500:#8b5cf6;--v300:#c4b0f5;--v100:#efe9ff;--ink:#f6f2ff}
+*{box-sizing:border-box;margin:0}
+:host,:host{background:transparent}
+:host{font-family:Poppins,sans-serif;color:var(--ink);padding:56px 20px 64px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto}
+header{text-align:center;margin-bottom:36px}
+.eyebrow{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--v500);font-weight:500}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(46px,9vw,84px);line-height:1;letter-spacing:-.02em;color:var(--v700);margin:14px 0 14px}
+.sub{font-size:15px;line-height:1.7;color:#5b4a85;max-width:460px;margin:0 auto}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px auto 0;max-width:260px}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--v500))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--v500)}
+.card{background:linear-gradient(160deg,rgba(59,29,122,.96),rgba(42,20,87,.97));border:1px solid rgba(196,176,245,.35);border-radius:22px;padding:28px;box-shadow:0 20px 50px -24px rgba(42,20,87,.7)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.stat{text-align:center;padding:22px 12px}
+.stat .n{font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:600;line-height:1;color:#fff}
+.stat .l{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--v300);margin-top:8px}
+.stat.no .n{color:var(--v300)}
+h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;margin-bottom:4px;color:#fff}
+.hint{font-size:13px;color:var(--v300);margin-bottom:22px}
+.list{margin-bottom:20px}
+.list ul{list-style:none;padding:0;max-height:340px;overflow:auto;display:grid;gap:12px;padding-right:4px}
+.msg{background:rgba(255,255,255,.07);border:1px solid rgba(196,176,245,.22);border-radius:14px;padding:14px 16px}
+.msg .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.msg strong{font-weight:600;font-size:15px}
+.tag{font-size:11px;letter-spacing:.08em;padding:3px 10px;border-radius:99px;font-weight:500}
+.tag.y{background:var(--v100);color:var(--v800)}.tag.n{border:1px solid var(--v300);color:var(--v300)}
+.msg p{font-size:14px;line-height:1.65;color:#e4dbfb;margin-top:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg time{font-size:11px;color:var(--v300);display:block;margin-top:8px}
+.empty{text-align:center;color:var(--v300);font-size:14px;padding:22px 0}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--v300);margin:18px 0 8px}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(196,176,245,.4);border-radius:12px;padding:13px 15px;outline:none}
+input::placeholder,textarea::placeholder{color:#a995d9}
+input:focus,textarea:focus{border-color:#fff;background:rgba(255,255,255,.13)}
+textarea{min-height:120px;resize:vertical;line-height:1.6}
+.radios{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radios input{position:absolute;opacity:0;pointer-events:none}
+.radios label{margin:0;text-transform:none;letter-spacing:0;font-size:15px;text-align:center;padding:13px;border:1px solid rgba(196,176,245,.4);border-radius:12px;color:var(--ink);cursor:pointer}
+.radios input:checked+label{background:var(--v100);color:var(--v800);border-color:var(--v100);font-weight:600}
+.radios input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
+button{margin-top:26px;width:100%;font:inherit;font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--v900);background:var(--v100);border:0;border-radius:12px;padding:15px;cursor:pointer}
+button:hover{background:#fff}button:disabled{opacity:.6;cursor:default}
+.note{margin-top:14px;font-size:13px;text-align:center;min-height:18px;color:var(--v300)}.note.err{color:#ffb4c0}
+@media(max-width:560px){:host{padding:36px 14px 48px}.card{padding:20px 16px;border-radius:18px}.stat .n{font-size:48px}.list ul{max-height:300px}h2{font-size:26px}}
+
+:host{min-height:0 !important}</style>
+   <div class="wrap">
+    <header>
+     <div class="eyebrow">Buku Tamu</div>
+     <h1>Reservasi</h1>
+     <p class="sub">Terima kasih telah menjadi bagian dari hari bahagia kami. Tinggalkan ucapan dan doa terbaik Anda di sini.</p>
+     <div class="orn">
+      <i></i><b></b><i></i>
+     </div>
+    </header>
+    <section class="stats" aria-label="Statistik kehadiran">
+     <div class="card stat">
+      <div class="n" id="sy">0</div>
+      <div class="l">Total Hadir</div>
+     </div>
+     <div class="card stat no">
+      <div class="n" id="sn">0</div>
+      <div class="l">Tidak Hadir</div>
+     </div>
+    </section>
+    <section class="card list">
+     <h2>Ucapan Masuk</h2>
+     <p class="hint" id="count">Belum ada ucapan</p>
+     <ul id="list"></ul>
+     <div class="empty" id="empty">Jadilah yang pertama menulis ucapan.</div>
+    </section>
+    <form class="card" id="f" novalidate>
+     <h2>Tulis Ucapan</h2>
+     <p class="hint">Isi formulir di bawah ini.</p>
+     <label for="name" style="margin-top:0">Nama</label> <input type="text" id="name" maxlength="60" placeholder="Nama lengkap Anda" autocomplete="name"> <label for="msg">Ucapan</label> <textarea id="msg" maxlength="500" placeholder="Tuliskan ucapan dan doa Anda…"></textarea> <label>Konfirmasi Kehadiran</label>
+     <div class="radios">
+      <div>
+       <input type="radio" name="a" id="ay" value="Hadir"><label for="ay">Hadir</label>
+      </div>
+      <div>
+       <input type="radio" name="a" id="an" value="Tidak Hadir"><label for="an">Tidak Hadir</label>
+      </div>
+     </div>
+     <button type="submit" id="btn">Kirim</button>
+     <div class="note" id="note" role="status"></div>
+    </form>
+   </div>
+  </template>
+  <script>
+function mount(hostId, tplId, run){
+  const host = document.getElementById(hostId);
+  const root = host.attachShadow({mode:'open'});
+  root.appendChild(document.getElementById(tplId).content.cloneNode(true));
+  run(root);
+}
+/* Salam */
+mount("s1","t1",ROOT=>{
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+ROOT.querySelectorAll('.fade').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,4)*0.12)+'s';io.observe(el)});
+});
+/* Mempelai */
+mount("s2","t2",ROOT=>{
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+ROOT.querySelectorAll('.fade').forEach((el,i)=>{el.style.transitionDelay=(i*0.12)+'s';io.observe(el)});
+});
+/* Waktu */
+mount("s3","t3",ROOT=>{
+const target=new Date('2027-01-09T09:00:00+07:00').getTime();
+const p=n=>String(n).padStart(2,'0');
+function tick(){
+ let x=Math.max(0,target-Date.now());
+ const d=Math.floor(x/864e5);x%=864e5;
+ const h=Math.floor(x/36e5);x%=36e5;
+ const m=Math.floor(x/6e4);x%=6e4;
+ const s=Math.floor(x/1000);
+ ROOT.getElementById('d').textContent=d>99?d:p(d);
+ ROOT.getElementById('h').textContent=p(h);
+ ROOT.getElementById('m').textContent=p(m);
+ ROOT.getElementById('s').textContent=p(s);
+}
+tick();setInterval(tick,1000);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+ROOT.querySelectorAll('.fade').forEach((el,i)=>{el.style.transitionDelay=(i*0.12)+'s';io.observe(el)});
+});
+/* Peta */
+mount("s4","t4",ROOT=>{
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+ROOT.querySelectorAll('.fade').forEach((el,i)=>{el.style.transitionDelay=(i*0.12)+'s';io.observe(el)});
+});
+/* Amplop */
+mount("s5","t5",ROOT=>{
+const items=[
+ ["Bank Permata","Rekening","009945639994","Resa Raudotul Jannah"],
+ ["SeaBank","Rekening","901866515797","Resa Raudotul Jannah"],
+ ["Bank Jago","Rekening","100979426106","Resa Raudotul Jannah"],
+ ["DANA","E-Wallet","081586863468","Resa Raudotul Jannah"]];
+const grid=ROOT.getElementById('grid');
+items.forEach(([b,k,n,a])=>{
+ const c=document.createElement('div');c.className='card fade';
+ c.innerHTML='<div class="kind"></div><div class="bank"></div><div class="num"></div><div class="an"></div><button class="btn">Salin</button>';
+ c.children[0].textContent=k;c.children[1].textContent=b;c.children[2].textContent=n;c.children[3].textContent='a.n. '+a;
+ const btn=c.lastChild;btn.dataset.text=n;btn.dataset.msg='Tersalin';grid.appendChild(c);
+});
+function copy(t){
+ if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(()=>fallback(t))}
+ return Promise.resolve(fallback(t));
+}
+function fallback(t){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()}
+let tm;
+function toast(m){const t=ROOT.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),2000)}
+ROOT.addEventListener('click',async e=>{
+ const b=e.target.closest('.btn');if(!b)return;
+ const text=b.dataset.copy==='addr'?ROOT.getElementById('addr').innerText.replace(/\n+/g,'\n'):b.dataset.text;
+ await copy(text);toast(b.dataset.msg);
+ const o=b.textContent;b.textContent='✓ '+b.dataset.msg;b.classList.add('done');
+ setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1800);
+});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+ROOT.querySelectorAll('.fade').forEach((el,i)=>{el.style.transitionDelay=(el.closest('#grid')?(i%4)*0.1:0)+'s';io.observe(el)});
+});
+/* BukuTamu */
+mount("s6","t6",ROOT=>{
+let rows=[];
+const $=id=>ROOT.getElementById(id);
+function fmt(s){try{return new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+function render(){
+  const y=rows.filter(r=>r.attendance==='Hadir').length;
+  $('sy').textContent=y;$('sn').textContent=rows.length-y;
+  $('count').textContent=rows.length?rows.length+' ucapan':'Belum ada ucapan';
+  $('empty').style.display=rows.length?'none':'block';
+  const ul=$('list');ul.innerHTML='';
+  [...rows].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||'')).forEach(r=>{
+    const li=document.createElement('li');li.className='msg';
+    const top=document.createElement('div');top.className='top';
+    const s=document.createElement('strong');s.textContent=r.name;
+    const t=document.createElement('span');const ok=r.attendance==='Hadir';t.className='tag '+(ok?'y':'n');t.textContent=r.attendance;
+    top.append(s,t);
+    const p=document.createElement('p');p.textContent=r.message;
+    const tm=document.createElement('time');tm.textContent=fmt(r.created_at);
+    li.append(top,p,tm);ul.append(li);
+  });
+}
+function note(m,e){$('note').textContent=m;$('note').className='note'+(e?' err':'')}
+(async()=>{
+  if(!window.dataSdk){note('Penyimpanan belum tersedia.',1);return}
+  const r=await window.dataSdk.init({onDataChanged(d){rows=d;render()}});
+  if(!r.isOk)note('Gagal memuat ucapan.',1);
+})();
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),msg=$('msg').value.trim(),a=ROOT.querySelector('input[name=a]:checked');
+  if(!name||!msg||!a){note('Mohon lengkapi nama, ucapan, dan pilihan kehadiran.',1);return}
+  if(rows.length>=999){note('Buku tamu sudah penuh.',1);return}
+  const b=$('btn');b.disabled=true;b.textContent='Mengirim…';
+  const res=await window.dataSdk.create({name,message:msg,attendance:a.value,created_at:new Date().toISOString()});
+  b.disabled=false;b.textContent='Kirim';
+  if(res.isOk){e.target.reset();note('Terima kasih! Ucapan Anda sudah terkirim.')}
+  else note('Gagal mengirim, silakan coba lagi.',1);
+});
+});
+</script>
+
+  <!-- KODE MUSIK UNDANGAN -->
+  <audio id="musik" loop preload="metadata">
+   <source src="Sepenuh Hati - A3D _ LAGU FTV Hits [lvood5WWj7E].mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="tombolMusik" type="button" onclick="aturMusik()" aria-label="Putar atau jeda musik undangan"
+   style="position:fixed;bottom:20px;right:20px;background:#8a6d3b;color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(59,10,109,.55);z-index:9999;">
+   ▶
+  </button>
+
+  <script>
+  const musik = document.getElementById("musik");
+  const tombol = document.getElementById("tombolMusik");
+
+  function sinkronTombolMusik() {
+    if (!musik || !tombol) return;
+    tombol.textContent = musik.paused ? "▶" : "♫";
+  }
+
+  function aturMusik() {
+    if (!musik) return;
+    if (musik.paused) {
+      musik.play().then(sinkronTombolMusik).catch(sinkronTombolMusik);
+    } else {
+      musik.pause();
+      sinkronTombolMusik();
+    }
+  }
+
+  musik.addEventListener("play", sinkronTombolMusik);
+  musik.addEventListener("pause", sinkronTombolMusik);
+  </script>
+ </body>
+</html>
