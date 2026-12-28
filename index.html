@@ -4,9 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Pernikahan</title>
+
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family: Georgia, serif; }
-  body {
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Georgia,serif;
+}
+body {
     min-height:100vh;
     background:#fdf8f0;
     display:flex;
@@ -14,19 +20,37 @@
     justify-content:center;
     text-align:center;
     padding:24px;
-  }
-  .card { max-width:420px; width:100%; }
-  .kecil { letter-spacing:3px; font-size:13px; color:#8a6d3b; text-transform:uppercase; }
-  h1 { font-size:36px; color:#5c4033; margin:12px 0; font-weight:normal; }
-  img.pengantin {
+}
+.card {
+    max-width:420px;
+    width:100%;
+}
+.kecil {
+    letter-spacing:3px;
+    font-size:13px;
+    color:#8a6d3b;
+    text-transform:uppercase;
+}
+h1 {
+    font-size:36px;
+    color:#5c4033;
+    margin:12px 0;
+    font-weight:normal;
+}
+img.pengantin {
     width:100%;
     max-width:340px;
     border-radius:20px;
     margin:16px auto;
     display:block;
-  }
-  p { color:#666; font-size:15px; line-height:1.6; margin:10px 0; }
-  .tombol {
+}
+p {
+    color:#666;
+    font-size:15px;
+    line-height:1.6;
+    margin:10px 0;
+}
+.tombol {
     display:inline-block;
     margin-top:20px;
     background:#8a6d3b;
@@ -36,22 +60,40 @@
     font-size:16px;
     border:none;
     cursor:pointer;
-  }
+}
 </style>
 </head>
+
 <body>
-  <div class="card">
+
+<div class="card">
     <div class="kecil">The Wedding Of</div>
+
     <h1>Nama &amp; Nama</h1>
 
-    <img class="pengantin" src="8bdaa3ff2fd7b2025bd9d179a0474b18.jpg" alt="Pengantin">
+    <img class="pengantin"
+    src="8bdaa3ff2fd7b2025bd9d179a0474b18.jpg"
+    alt="Pengantin">
 
     <p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
-    <p>Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan kami.</p>
 
-    <a href="halaman2.html">
-      <button class="tombol">Buka Undangan</button>
-    </a>
-  </div>
+    <p>
+    Tanpa mengurangi rasa hormat,
+    kami mengundang Anda untuk hadir
+    di acara pernikahan kami.
+    </p>
+
+    <button class="tombol" onclick="bukaUndangan()">
+        Buka Undangan
+    </button>
+</div>
+
+<script>
+function bukaUndangan() {
+    sessionStorage.setItem("mulaiMusik", "ya");
+    window.location.href = "halaman2.html";
+}
+</script>
+
 </body>
 </html>
