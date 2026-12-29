@@ -514,45 +514,37 @@ ROOT.querySelectorAll('.fade').forEach((el,i)=>{el.style.transitionDelay=(el.clo
 });
 /* BukuTamu */
 mount("s6","t6",ROOT=>{
-let rows=[];
-const $=id=>ROOT.getElementById(id);
-function fmt(s){try{return new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
-function render(){
-  const y=rows.filter(r=>r.attendance==='Hadir').length;
-  $('sy').textContent=y;$('sn').textContent=rows.length-y;
-  $('count').textContent=rows.length?rows.length+' ucapan':'Belum ada ucapan';
-  $('empty').style.display=rows.length?'none':'block';
-  const ul=$('list');ul.innerHTML='';
-  [...rows].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||'')).forEach(r=>{
-    const li=document.createElement('li');li.className='msg';
-    const top=document.createElement('div');top.className='top';
-    const s=document.createElement('strong');s.textContent=r.name;
-    const t=document.createElement('span');const ok=r.attendance==='Hadir';t.className='tag '+(ok?'y':'n');t.textContent=r.attendance;
-    top.append(s,t);
-    const p=document.createElement('p');p.textContent=r.message;
-    const tm=document.createElement('time');tm.textContent=fmt(r.created_at);
-    li.append(top,p,tm);ul.append(li);
+  const WA_NUMBER="6281586863468"; // Ganti ke nomor WA penerima (format 62..., tanpa +)
+  const $=id=>ROOT.getElementById(id);
+  function note(m,e){
+    const el=$("note");
+    if(!el)return;
+    el.textContent=m;
+    el.className="note"+(e?" err":"");
+  }
+  const form=$("f");
+  if(!form)return;
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=($("name")?.value||"").trim();
+    const msg=($("msg")?.value||"").trim();
+    const a=ROOT.querySelector("input[name=a]:checked");
+    if(!name||!msg||!a){
+      note("Mohon lengkapi nama, ucapan, dan pilihan kehadiran.",1);
+      return;
+    }
+    const teks=[
+      "Konfirmasi Undangan Resa & Budi (R & B)",
+      "Nama: "+name,
+      "Kehadiran: "+a.value,
+      "Ucapan: "+msg
+    ].join("\n");
+    const url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(teks);
+    note("Membuka WhatsApp…");
+    window.open(url,"_blank","noopener,noreferrer");
   });
-}
-function note(m,e){$('note').textContent=m;$('note').className='note'+(e?' err':'')}
-(async()=>{
-  if(!window.dataSdk){note('Penyimpanan belum tersedia.',1);return}
-  const r=await window.dataSdk.init({onDataChanged(d){rows=d;render()}});
-  if(!r.isOk)note('Gagal memuat ucapan.',1);
-})();
-$('f').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const name=$('name').value.trim(),msg=$('msg').value.trim(),a=ROOT.querySelector('input[name=a]:checked');
-  if(!name||!msg||!a){note('Mohon lengkapi nama, ucapan, dan pilihan kehadiran.',1);return}
-  if(rows.length>=999){note('Buku tamu sudah penuh.',1);return}
-  const b=$('btn');b.disabled=true;b.textContent='Mengirim…';
-  const res=await window.dataSdk.create({name,message:msg,attendance:a.value,created_at:new Date().toISOString()});
-  b.disabled=false;b.textContent='Kirim';
-  if(res.isOk){e.target.reset();note('Terima kasih! Ucapan Anda sudah terkirim.')}
-  else note('Gagal mengirim, silakan coba lagi.',1);
 });
-});
-</script>
+
 
   <!-- KODE MUSIK UNDANGAN -->
 <audio id="musik" loop preload="metadata">
