@@ -34,21 +34,25 @@ body {
 }
 h1,
 .teks-ungu {
-  font-family: "Alex Brush", cursive;
-  font-size: 56px;
-  font-weight: 400;
-  color: #3b0a6d;
+    font-family: "Alex Brush", cursive;
+    font-size: 56px;
+    font-weight: 400;
+    color: #3b0a6d;
 }
 .teks-ungu-muda {
     color:#8b5cf6;
 }
-    .tanggal-undangan {
+.tanggal-undangan {
     font-family:"Cormorant Garamond",serif;
     font-size:18px;
     letter-spacing:0.28em;
-    color:#3b0a6d;
+    font-weight:600;
     margin:2px 0 14px;
-    }
+    color:#b8860b; /* Fallback dark gold */
+    background: linear-gradient(135deg, #8a6d3b 0%, #b8860b 35%, #d4af37 50%, #996515 75%, #8a6d3b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 img.pengantin {
     width:100%;
     max-width:340px;
@@ -57,7 +61,7 @@ img.pengantin {
     display:block;
 }
 p {
-    color:#4c1d95;
+    color:#000000;
     font-size:15px;
     line-height:1.6;
     margin:10px 0;
@@ -86,6 +90,8 @@ p {
 
     <h1 class="teks-ungu">Resa <span class="teks-ungu-muda">&amp;</span> Budi</h1>
 
+    <div class="tanggal-undangan">09 . 01 . 2027</div>
+
     <img class="pengantin"
     src="Cover.gif"
     alt="Pengantin">
@@ -97,7 +103,7 @@ p {
     kami mengundang Anda untuk hadir
     di acara pernikahan kami.
     </p>
-
+    
     <button class="tombol" type="button" onclick="bukaUndangan()">
         Buka Undangan
     </button>
