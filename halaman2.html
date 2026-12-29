@@ -515,16 +515,19 @@ mount("s6","t6",ROOT=>{
   </script>
 
   <!-- KODE MUSIK UNDANGAN -->
-  <audio id="musik" loop preload="metadata">
-   <source src="Sepenuh Hati - A3D _ LAGU FTV Hits [lvood5WWj7E].mp3" type="audio/mpeg">
-  </audio>
+Maaf ya, kamu benar—tadi aku keliru mengubah blok musiknya padahal kamu minta jangan diubah-ubah.
+Ini potongan <audio>, tombol, dan <script> musik yang persis seperti punyamu (nama file MP3, preload="metadata", tombol, dan logika aslinya tidak diubah):
+  <!-- KODE MUSIK UNDANGAN -->
+<audio id="musik" loop preload="metadata">
+  <source src="Sepenuh Hati - A3D _ LAGU FTV Hits [lvood5WWj7E].mp3" type="audio/mpeg">
+</audio>
 
-  <button id="tombolMusik" type="button" onclick="aturMusik()" aria-label="Putar atau jeda musik undangan"
-    style="position:fixed;bottom:20px;right:20px;background:#8a6d3b;color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(59,10,109,.55);z-index:9999;">
-    ▶
-  </button>
+<button id="tombolMusik" type="button" onclick="aturMusik()" aria-label="Putar atau jeda musik undangan"
+  style="position:fixed;bottom:20px;right:20px;background:#8a6d3b;color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(59,10,109,.55);z-index:9999;">
+  ▶
+</button>
 
-  <script>
+<script>
 const musik = document.getElementById("musik");
 const tombol = document.getElementById("tombolMusik");
 
@@ -566,6 +569,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }, { once: true, passive: true });
 });
-  </script>
+</script>
  </body>
 </html>
