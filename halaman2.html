@@ -35,7 +35,6 @@
 .bismillah{font-size:26px;color:var(--gold);line-height:1.6;font-family:'Amiri','Times New Roman',serif}
 .salam{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--gold);margin-top:4px}
 .intro{font-size:13px;line-height:1.75;color:#5b4a85;margin:14px auto 0;max-width:320px}
-/* arched illustration: the window shape suits the floral arch in the artwork */
 .art{margin:26px auto 0;width:100%;max-width:330px;aspect-ratio:549/474;border-radius:165px 165px 22px 22px;overflow:hidden;border:2px solid rgba(184,145,47,.55);outline:6px solid rgba(255,255,255,.7);outline-offset:-1px}
 .art img{width:100%;height:100%;object-fit:cover;display:block}
 .eyebrow{margin-top:28px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--v500);font-weight:500}
@@ -50,7 +49,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:48px;line-he
 .amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;color:var(--gold);line-height:1;margin:14px 0}
 @media(max-width:480px){.frame{max-width:none;padding:46px 16px 38px}h1{font-size:42px}.p .nm{font-size:27px}.corner{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}}
-
 :host{min-height:0 !important}</style>
    <main class="frame">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -73,7 +71,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:48px;line-he
 *{box-sizing:border-box;margin:0}
 :host{font-family:Poppins,sans-serif;background:var(--bg);color:var(--deep);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:40px 16px}
 .frame{position:relative;width:100%;max-width:405px;min-height:720px;overflow:hidden;border-radius:28px;background:linear-gradient(180deg,rgba(251,248,255,.5) 0%,rgba(240,233,252,.6) 55%,rgba(235,226,250,.68) 100%),url("Begron.jpg") center/cover no-repeat;padding:58px 26px 48px;text-align:center;display:flex;flex-direction:column;align-items:center}
-/* gold corner ornaments */
 .corner{position:absolute;width:86px;height:86px;border:1px solid var(--gold);opacity:.7;pointer-events:none}
 .corner.tl{top:14px;left:14px;border-right:0;border-bottom:0;border-radius:22px 0 0 0}
 .corner.tr{top:14px;right:14px;border-left:0;border-bottom:0;border-radius:0 22px 0 0}
@@ -89,13 +86,11 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:56px;line-he
 .pair{display:flex;flex-direction:column;align-items:center;gap:34px;width:100%}
 .person{display:flex;flex-direction:column;align-items:center;text-align:center}
 .person+.person{padding-top:34px;border-top:1px solid rgba(184,145,47,.35);width:70%}
-/* circular photo frame: violet ring, gold outline, blank white centre */
 .ring{position:relative;width:150px;height:150px;border-radius:50%;padding:7px;background:conic-gradient(from 200deg,var(--gold),var(--goldL),var(--gold),#8b5cf6,var(--gold));box-shadow:0 0 0 1px rgba(184,145,47,.4)}
 .ring::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px dashed rgba(139,92,246,.45)}
 .photo{width:100%;height:100%;border-radius:50%;overflow:hidden}
 .photo{position:relative;background:#bcaa92 !important}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-/* her face sits right of centre in the photo, so the image is enlarged and shifted to centre it */
 #resaPhoto{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%;transform:none;-webkit-mask-image:none;mask-image:none}
 .name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.15;margin-top:18px;color:var(--deep)}
 .par{font-size:13px;line-height:1.6;color:#5b4a85;margin-top:6px;max-width:280px}
@@ -104,7 +99,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:56px;line-he
 .quote span{display:block;margin-top:10px;font-family:Poppins,sans-serif;font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
 @media(max-width:480px){.frame{max-width:none;min-height:0;padding:50px 16px 40px}h1{font-size:46px}.ring{width:130px;height:130px}.name{font-size:19px}.par{font-size:11px}.corner{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}}
-
 :host{min-height:0 !important}</style>
    <main class="frame">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -145,7 +139,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:56px;line-he
 *{box-sizing:border-box;margin:0}
 :host{border:0;font-family:Poppins,sans-serif;background:var(--bg);color:var(--deep);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:40px 16px}
 .frame{position:relative;width:100%;max-width:405px;min-height:720px;overflow:hidden;border-radius:28px;background:var(--bg) url("Begron2.jpg") center top/cover no-repeat;display:flex;flex-direction:column;padding:250px 26px 30px;text-align:center}
-/* the illustration fades into the lilac ground, so text stays readable over it */
 .frame::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,239,252,0) 0%,rgba(244,239,252,.35) 38%,rgba(244,239,252,.9) 58%,var(--bg) 70%);pointer-events:none}
 .frame>*{position:relative}
 .fade{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
@@ -156,7 +149,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:40px;line-he
 .orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto 18px;width:70%}
 .orn i{flex:1;height:1px;background:var(--v500);opacity:.6}
 .orn b{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--v500);background:transparent}
-/* translucent panels: the background shows through */
 .slot{background:rgba(59,10,109,.36);border:1px solid rgba(201,182,242,.45);border-radius:20px;padding:16px 18px;color:#fff;margin-top:12px}
 .slot .k,.slot .t,.slot .s{text-shadow:0 1px 6px rgba(42,20,87,.45)}
 .slot .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--v300)}
@@ -170,7 +162,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:40px;line-he
 .cell span{display:block;font-size:10px;letter-spacing:.14em;color:var(--deep);margin-top:4px}
 @media(max-width:480px){.frame{max-width:none;min-height:0;aspect-ratio:auto;padding:230px 18px 24px}h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}}
-
 :host{min-height:0 !important}</style>
    <main class="frame">
     <div class="fade">
@@ -237,7 +228,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:52px;line-he
 .btn-wrap .btn{margin-top:0}
 @media(max-width:480px){.frame{max-width:none;min-height:0;aspect-ratio:auto;padding:32px 6px 12px}h1{font-size:44px}.map{height:200px}}
 @media(prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}}
-
 .pin{animation:bob 1.8s ease-in-out infinite}
 .pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:26px;height:10px;margin-left:-13px;border-radius:50%;background:rgba(59,10,109,.35);animation:shadow 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-125%)}}
@@ -245,7 +235,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:52px;line-he
 .pin-ring{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #3b0a6d;animation:ring 1.8s ease-out infinite;pointer-events:none}
 @keyframes ring{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){.pin,.pin::after,.pin-ring{animation:none}}
-
 :host{min-height:0 !important}</style>
    <main class="frame">
     <div class="fade">
@@ -313,7 +302,6 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,8
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:560px){:host{padding:36px 14px 80px}.grid{grid-template-columns:1fr}.card{padding:20px;border-radius:20px}.sec>h2{font-size:28px}.btn{width:100%;align-self:stretch}}
 @media(prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}}
-
 :host{min-height:0 !important}</style>
    <div class="wrap">
     <header class="fade">
@@ -476,13 +464,12 @@ ROOT.addEventListener('click',async e=>{
  const o=b.textContent;b.textContent='✓ '+b.dataset.msg;b.classList.add('done');
  setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1800);
 });
-
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 ROOT.querySelectorAll('.fade').forEach((el,i)=>{el.style.transitionDelay=(el.closest('#grid')?(i%4)*0.1:0)+'s';io.observe(el)});
 });
 /* BukuTamu */
 mount("s6","t6",ROOT=>{
-  const WA_NUMBER="6281586863468"; // Ganti ke nomor WA penerima (format 62..., tanpa +)
+  const WA_NUMBER="6281586863468";
   const $=id=>ROOT.getElementById(id);
   function note(m,e){
     const el=$("note");
@@ -515,59 +502,65 @@ mount("s6","t6",ROOT=>{
   </script>
 
   <!-- KODE MUSIK UNDANGAN -->
-<audio>, tombol, dan <script> musik yang persis seperti punyamu (nama file MP3, preload="metadata", tombol, dan logika aslinya tidak diubah):
-  <!-- KODE MUSIK UNDANGAN -->
-<audio id="musik" loop preload="metadata">
-  <source src="Sepenuh Hati - A3D _ LAGU FTV Hits [lvood5WWj7E].mp3" type="audio/mpeg">
-</audio>
+  <audio id="musik" loop preload="auto">
+   <source src="Sepenuh Hati - A3D _ LAGU FTV Hits [lvood5WWj7E].mp3" type="audio/mpeg">
+  </audio>
 
-<button id="tombolMusik" type="button" onclick="aturMusik()" aria-label="Putar atau jeda musik undangan"
-  style="position:fixed;bottom:20px;right:20px;background:#8a6d3b;color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(59,10,109,.55);z-index:9999;">
-  ▶
-</button>
+  <button id="tombolMusik" type="button" onclick="aturMusik()" aria-label="Putar atau jeda musik undangan"
+   style="position:fixed;bottom:20px;right:20px;background:#8a6d3b;color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(59,10,109,.55);z-index:9999;">
+   ▶
+  </button>
 
-<script>
-const musik = document.getElementById("musik");
-const tombol = document.getElementById("tombolMusik");
+  <script>
+  const musik = document.getElementById("musik");
+  const tombol = document.getElementById("tombolMusik");
+  let mintaMain = sessionStorage.getItem("mulaiMusik") === "ya";
 
-function sinkronTombolMusik() {
-  if (!musik || !tombol) return;
-  tombol.textContent = musik.paused ? "▶" : "♫";
-}
-
-function putarMusikAman() {
-  if (!musik) return;
-  musik.play().then(sinkronTombolMusik).catch(sinkronTombolMusik);
-}
-
-function aturMusik() {
-  if (!musik) return;
-  if (musik.paused) {
-    putarMusikAman();
-  } else {
-    musik.pause();
-    sinkronTombolMusik();
+  function sinkronTombolMusik() {
+    if (!musik || !tombol) return;
+    tombol.textContent = musik.paused ? "▶" : "♫";
   }
-}
 
-musik.addEventListener("play", sinkronTombolMusik);
-musik.addEventListener("pause", sinkronTombolMusik);
-
-window.addEventListener("DOMContentLoaded", () => {
-  if (sessionStorage.getItem("mulaiMusik") === "ya") {
-    sessionStorage.removeItem("mulaiMusik");
-    putarMusikAman();
-  }
-});
-
-["pointerdown", "touchstart", "keydown"].forEach((evt) => {
-  document.addEventListener(evt, () => {
-    if (musik && musik.paused && musik.currentTime === 0 && sessionStorage.getItem("mulaiMusik") === "ya") {
+  function putarMusikAman() {
+    if (!musik) return;
+    musik.play().then(() => {
       sessionStorage.removeItem("mulaiMusik");
+      mintaMain = false;
+      sinkronTombolMusik();
+    }).catch(() => {
+      sinkronTombolMusik();
+    });
+  }
+
+  function aturMusik() {
+    if (!musik) return;
+    if (musik.paused) {
+      mintaMain = true;
+      putarMusikAman();
+    } else {
+      mintaMain = false;
+      sessionStorage.removeItem("mulaiMusik");
+      musik.pause();
+      sinkronTombolMusik();
+    }
+  }
+
+  musik.addEventListener("play", sinkronTombolMusik);
+  musik.addEventListener("pause", sinkronTombolMusik);
+
+  window.addEventListener("DOMContentLoaded", () => {
+    if (mintaMain) {
       putarMusikAman();
     }
-  }, { once: true, passive: true });
-});
-</script>
+  });
+
+  ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+    document.addEventListener(evt, () => {
+      if (mintaMain && musik && musik.paused) {
+        putarMusikAman();
+      }
+    }, { once: true, passive: true });
+  });
+  </script>
  </body>
 </html>
