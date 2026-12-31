@@ -240,7 +240,25 @@ h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:52px;line-he
   position: relative;
   min-height: 100%;
   padding: 28px 20px 88px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: url("Lokasi.jpg") center / cover no-repeat;
+  opacity: 0.35;
+  z-index: -2;
+  pointer-events: none;
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  z-index: -1;
+  pointer-events: none;
 }
 </style>
    <main class="frame">
